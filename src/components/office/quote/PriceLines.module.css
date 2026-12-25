@@ -1,0 +1,9 @@
+.lines, .sums { margin-inline: -12px; }
+.lines li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 9px; transition: background 150ms; }
+.lines li[data-lit] { background: var(--frame); }
+.lines small { margin-left: 5px; white-space: nowrap; }
+.lines b, .sums dd { font-weight: 500; }
+
+.sums { margin-top: 10px; padding: 12px 12px 0; border-top: 1px solid var(--line-strong); }
+.sums div { display: flex; justify-content: space-between; padding: 5px 0; color: var(--ink-2); }
+.sums dd:not(:global(.good)) { color: var(--ink); }

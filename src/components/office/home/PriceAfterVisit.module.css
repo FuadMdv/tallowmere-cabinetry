@@ -1,0 +1,34 @@
+.price { padding-top: 6px; }
+.price b { font-weight: 500; }
+.sum { display: flex; align-items: baseline; justify-content: space-between; color: var(--ink-2); }
+.sum b { font-size: 22px; letter-spacing: -0.03em; color: var(--ink); }
+.sum[data-final] { padding-top: 16px; border-top: 1px solid var(--line-strong); }
+.sum[data-final] b { font-size: 28px; color: var(--accent); }
+
+.price ul { margin: 14px 0; }
+.change { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px 14px; padding: 12px 0; }
+.change small { margin-left: 6px; font-size: 15px; }
+.change i { grid-column: 2 / -1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--mark-pale) calc(var(--size) * 100%), var(--mark-empty) 0); transition: opacity 160ms; }
+.change i[data-more] { --mark-pale: var(--accent); }
+.change[data-off] > b { color: var(--ink-3); text-decoration: line-through; }
+.change[data-off] i { opacity: 0.4; }
+
+.change button { position: relative; width: 34px; height: 20px; padding: 0; border: 0; border-radius: 10px; background: var(--mark-pale); transition: background 160ms; }
+/* The switch is small, so a finger gets more room around it. */
+.change button::after { content: ""; position: absolute; inset: -12px -8px; }
+.change button::before { content: ""; position: absolute; inset: 2px auto 2px 2px; width: 16px; border-radius: 50%; background: var(--paper); transition: translate 160ms; }
+.change button[aria-checked="true"] { background: var(--ink); }
+.change button[aria-checked="true"]::before { translate: 14px; }
+.change button:disabled { opacity: 0.3; }
+
+/* Keeps its line when empty, so nothing jumps. */
+.trial { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-top: 12px; color: var(--ink-2); line-height: 1.35; }
+
+.price h3 { margin-top: 20px; font-size: 18px; font-weight: 500; letter-spacing: -0.015em; }
+.price .line { display: flex; justify-content: space-between; margin-inline: -10px; padding: 8px 10px; border-radius: 9px; transition: background 160ms; }
+.price .line[data-lit] { background: color-mix(in srgb, var(--accent) 10%, white); }
+
+@media (max-width: 860px) {
+  .change small { display: block; margin: 0; }
+  .trial { flex-wrap: wrap; }
+}

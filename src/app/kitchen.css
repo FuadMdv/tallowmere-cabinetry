@@ -1,0 +1,44 @@
+/* Shop drawings: the plan, the elevation and the dimension lines. All lines stay one pixel at any scale. */
+
+.plan, .elevation { width: 100%; min-width: 0; }
+.plan svg, .elevation svg { display: block; width: 100%; }
+.plan text, .dimension text { fill: var(--ink-2); font: 14px var(--sans); font-variant-numeric: tabular-nums; }
+
+.room-wall { fill: #d3d7dc; stroke: var(--ink-3); }
+.floor-grid line { stroke: #eff1f3; }
+.window rect { fill: var(--paper); stroke: var(--ink-3); }
+.window line { stroke: var(--ink-3); }
+
+.cabinet { fill: var(--paper); stroke: var(--ink); }
+.cabinet[data-pickable] { cursor: pointer; }
+.cabinet[data-pickable]:hover { fill: var(--frame); }
+.cabinet[data-picked] { fill: color-mix(in srgb, var(--accent) 16%, white); stroke: var(--accent); }
+.filler { fill: var(--line-strong); stroke: var(--ink); }
+.appliance { fill: var(--frame); stroke: var(--ink-3); }
+.symbol { fill: none; stroke: var(--ink-3); pointer-events: none; }
+.counter { stroke: var(--ink-3); }
+.wall-cabinet { fill: none; stroke: var(--ink-3); stroke-dasharray: 4 3; pointer-events: none; }
+.wall-cabinet[data-picked] { stroke: var(--accent); stroke-width: 2; stroke-dasharray: none; }
+.island-top { fill: var(--paper); stroke: var(--ink-3); }
+
+.dimension line { stroke: var(--ink-3); }
+.dimension text { fill: var(--ink-3); paint-order: stroke; stroke: var(--paper); stroke-width: 6px; }
+.dimension[data-strong] text { fill: var(--ink); font-weight: 500; }
+
+.elevation :is(rect, line, path, circle), .door-sample :is(rect, line, path, circle) { vector-effect: non-scaling-stroke; }
+.elevation-appliance { fill: var(--frame); stroke: var(--ink-3); }
+.elevation-window { fill: var(--paper); stroke: var(--line-strong); }
+.elevation-counter { fill: #e2e5e9; stroke: var(--ink-3); }
+.elevation-floor { stroke: var(--ink); }
+.toe-kick { fill: #50555d; }
+.cabinet-note { fill: var(--ink); font: 500 14px var(--sans); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; }
+.appliance-name { paint-order: stroke; stroke: var(--frame); stroke-width: 5px; }
+/* Finishes run from white to black, so the chosen cabinet is lighter and has a dark frame on all of them. */
+.pick-area { fill: #fff; fill-opacity: 0; cursor: pointer; transition: fill-opacity 150ms; }
+.lit { fill: var(--accent); fill-opacity: 0.35; stroke: var(--accent); stroke-width: 2; pointer-events: none; }
+.elevation[data-bare] :is(rect, line, path) { stroke-width: 0.6; }
+.pick-area:hover { fill-opacity: 0.3; }
+.pick-area[data-picked] { fill-opacity: 0.4; stroke: var(--ink); stroke-width: 2.5; }
+.elevation :is(rect, line), .cabinet { transition: fill 200ms, stroke 200ms, fill-opacity 150ms; }
+@media (prefers-reduced-motion: reduce) { .elevation *, .cabinet { transition: none; } }
+.handle { fill: #dfe3e8; stroke: #4b515a; stroke-width: 0.75; }

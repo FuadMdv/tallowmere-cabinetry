@@ -1,0 +1,8 @@
+/* The two blocks under the chart: a gray tray with its title, and a white sheet in it. */
+.tray { display: flex; flex-direction: column; min-width: 0; padding: 0 4px 4px; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--frame); }
+.tray header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 46px; padding: 0 14px; }
+.tray h2 { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 500; }
+.tray h2 svg { stroke-width: 1.75; color: var(--ink-3); }
+.tray header a, .tray header p { color: var(--ink-2); text-decoration: none; }
+.tray header a:hover { color: var(--ink); }
+.sheet { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
