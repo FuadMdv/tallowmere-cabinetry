@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarDays, FileText, House, Ruler, Tags } from "lucide-react";
+import { CalendarDays, FileText, Globe, House, Ruler, Tags } from "lucide-react";
 import { OfficeShell, type NavGroup } from "@/components/office/OfficeShell";
 import { PersonSwitch } from "@/components/office/PersonSwitch";
 import { TODAY } from "@/lib/clock";
@@ -28,6 +28,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     { title: "Shop", links: [
       ...(seesPrices ? [{ href: "/admin/price-book", label: "Price book", shortLabel: "Prices", icon: <Tags /> }] : []),
       { href: "/configurator", label: "Configurator", icon: <Ruler /> },
+      { href: "/site", label: "Public site", icon: <Globe /> },
     ] },
   ];
   return <OfficeShell groups={groups} person={<PersonSwitch person={person} />}>{children}</OfficeShell>;

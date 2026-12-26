@@ -13,7 +13,7 @@ export function SiteHeader() {
   const path = usePathname();
   return (
     <header className="site-header">
-      <Link href="/" className="wordmark">Tallowmere Cabinetry</Link>
+      <Link href="/site" className="wordmark">Tallowmere Cabinetry</Link>
       <nav>
         {LINKS.map(({ href, label }) => (
           <Link key={href} href={href} aria-current={path === href ? "page" : undefined}>{label}</Link>
