@@ -14,5 +14,5 @@ export default async function OfficePage() {
   if (!can(person, "see-prices")) redirect("/admin/visits");
   const store = getStore();
   const view = homeView(await store.quotes(), await store.earlierMonths(), await store.books(), person);
-  return <OfficeHome firstName={person.name.split(" ")[0]} view={view} />;
+  return <OfficeHome view={view} />;
 }

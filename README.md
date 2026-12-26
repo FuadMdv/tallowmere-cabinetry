@@ -4,7 +4,7 @@ A made-to-measure kitchen shop: a public site where a customer draws a kitchen a
 
 The problem: people ask "how much?", and the shop spends an evening on every rough quote. Here the customer gets a price range while designing, and a refundable $250 deposit books the measure visit.
 
-![The shop office: quotes, orders and what waits for the owner](docs/home.png)
+![The shop office: the kitchen whose quote is ready, the others that wait, and the year of sales](docs/home.png)
 
 ## What is inside
 
@@ -15,7 +15,7 @@ Public site
 - **Quote** (`/quote`): the drawing, free visit times, the $250 deposit through Stripe Checkout.
 
 Office (`/admin`, the address opens here; the public site is at `/site`)
-- **Home**: three figures of the year (quoted, became orders, share won). Press one and the chart below draws it month by month, next to the year before. Under it, who waits for the office and for how long, and the measured quote that is ready to send. "Changed by the visit" opens the price of every change; switch one off and the quote is priced again.
+- **Home**: the kitchen whose quote is ready to send, as a photo in its finish, with its price. The other kitchens that wait stand below it; press one to open it. Under them, three figures of the year (quoted, became orders, share won); press one and the chart draws it month by month, next to the year before. "Changed by the visit" opens the price of every change; switch one off and the quote is priced again.
 - **Quotes**: all open money laid end to end, a longer piece for a larger kitchen. Below, who needs the shop first, with every kitchen drawn on its card in its own finish. The closed ones come with a year of quotes, a column for every week.
 - **One quote**: the final price inside the range the customer saw, the kitchen from the front or as a plan, and price lines that light up their cabinets.
 - **Measure visits**: the week, and the plan of the next room. The plan redraws while somebody types the measured sizes.

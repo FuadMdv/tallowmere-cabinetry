@@ -63,12 +63,11 @@ it("drafts an email whose lines add up to the final price", () => {
 describe("the office home", () => {
   const home = homeView(year, EARLIER_MONTHS, SEED_BOOKS, owner);
 
-  it("names the work of today, the late calls first", () => {
-    expect(home.toDo).toBe(5);
-    expect(home.waiting.map((quote) => quote.name)).toEqual(["Walter Quinn", "Theo Nakamura", "Ray Castellano", "Devon Marsh"]);
-    expect(home.waiting.map((quote) => quote.task)).toEqual(["call", "call", "send", "measure"]);
+  it("puts the kitchen that can go out first, then the late calls", () => {
+    expect(home.queue.map((quote) => quote.name)).toEqual(["Joanna Pike", "Walter Quinn", "Theo Nakamura", "Ray Castellano", "Devon Marsh"]);
+    expect(home.queue.map((quote) => quote.task)).toEqual(["send", "call", "call", "send", "measure"]);
     // Devon Marsh was visited yesterday; the deposit is three weeks old.
-    expect(home.waiting.map((quote) => quote.days)).toEqual([9, 9, 2, 1]);
+    expect(home.queue.map((quote) => quote.days)).toEqual([1, 9, 9, 2, 1]);
   });
 
   it("offers the largest measured kitchen, then the next one, then nothing", () => {

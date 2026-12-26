@@ -7,11 +7,20 @@ import { nextStep, type NextStep, type Quote } from "./quotes";
 import { salesYear, type MonthTotals, type SalesYear } from "./sales-months";
 import { finalQuoteEmail, kitchenName, quoteDetail, valueOf } from "./views";
 
-// The morning screen: the year of sales, who waits for the office today, and the measured quote that is ready to go out.
+// The morning screen: the kitchens that wait for the office today, the measured one that can go out, and the year of sales.
 
 /** What the office has to do for a waiting quote. The list shows an icon for each. */
 export type Task = "call" | "send" | "measure" | "visit" | "refund";
-export type WaitingQuote = { id: string; name: string; task: Task; step: string; value: number; days: number };
+export type WaitingQuote = {
+  id: string;
+  name: string;
+  kitchenName: string;
+  look: Pick<Kitchen, "door" | "finish">;
+  task: Task;
+  step: string;
+  value: number;
+  days: number;
+};
 
 /** A measured quote with everything the browser needs to price it again. */
 export type ReadyQuote = {
@@ -25,16 +34,17 @@ export type ReadyQuote = {
   email: ReturnType<typeof finalQuoteEmail>;
 };
 
-export type HomeView = { toDo: number; sales: SalesYear; ready: ReadyQuote | null; waiting: WaitingQuote[] };
+/** `queue` is in the order of work; the measured quote in `ready` is one of them. */
+export type HomeView = { sales: SalesYear; ready: ReadyQuote | null; queue: WaitingQuote[] };
 
 export function homeView(quotes: Quote[], earlier: MonthTotals[], books: PriceBook[], person: Person): HomeView {
   const ready = readyQuote(quotes, books, person);
+  const isReady = (quote: Quote) => quote.id === ready?.id;
   const toDo = quotes.filter((quote) => toneOf(quote) !== "quiet").sort(byUrgency);
   return {
-    toDo: toDo.length,
     sales: salesYear(quotes, earlier),
     ready,
-    waiting: toDo.filter((quote) => quote.id !== ready?.id).map(waitingQuote),
+    queue: [...toDo.filter(isReady), ...toDo.filter((quote) => !isReady(quote))].map(waitingQuote),
   };
 }
 
@@ -43,6 +53,8 @@ function waitingQuote(quote: Quote): WaitingQuote {
   return {
     id: quote.id,
     name: quote.contact.name,
+    kitchenName: kitchenName(quote.kitchen),
+    look: { door: quote.kitchen.door, finish: quote.kitchen.finish },
     task: taskOf(quote),
     step: short ?? text,
     value: valueOf(quote),
