@@ -14,7 +14,7 @@ import styles from "./QuotesDesk.module.css";
 type DeskProps = { rows: QuoteRow[]; year: QuoteWeek[] };
 
 /** Closed quotes shown before "Show all". */
-const LATEST = 10;
+const LATEST = 12;
 
 const isOpen = (row: QuoteRow) => OPEN_STATUSES.includes(row.status);
 const group = (title: string, rows: QuoteRow[]): QuoteGroup => ({ title, rows, count: rows.length });
@@ -59,8 +59,6 @@ export function QuotesDesk({ rows, year }: DeskProps) {
 
       <QuoteList
         groups={groups.filter(({ rows: list }) => list.length)}
-        daysTitle={showsClosed ? "Took" : "Last step"}
-        stepTitle={showsClosed ? "Result" : "Next step"}
         pointedAt={pointedAt}
         onPoint={setPointedAt}
       />

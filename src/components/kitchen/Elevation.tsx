@@ -12,9 +12,8 @@ type ElevationProps = {
   plan: Plan;
   look: Look;
   height: number;
-  /** Small and without dimensions, for lists. `scale` keeps several kitchens in proportion to each other. */
+  /** Small and without dimensions, for lists. */
   bare?: boolean;
-  scale?: number;
   /** Only one wall, for narrow screens. */
   only?: RunId;
   picked?: string | null;
@@ -48,21 +47,21 @@ const isMirrored = (run: Run) => run.id === "left" || run.id === "front";
 const drawnAt = (run: Run, piece: { at: number; width: number }) => (isMirrored(run) ? run.length - piece.at - piece.width : piece.at);
 
 /** How long the kitchen is when all its walls stand side by side, in inches. */
-export const frontLength = ({ runs }: Pick<Plan, "runs">) => runs.reduce((sum, run) => sum + run.length, 0) + FOLD * Math.max(0, runs.length - 1);
+const frontLength = ({ runs }: Pick<Plan, "runs">) => runs.reduce((sum, run) => sum + run.length, 0) + FOLD * Math.max(0, runs.length - 1);
 
 /** The whole kitchen folded open: left, back and right wall side by side, as you see them from inside the room. */
-export function Elevation({ plan, look, height, bare, scale: fixedScale, only, picked, onPick, lit = [], noteFor }: ElevationProps) {
+export function Elevation({ plan, look, height, bare, only, picked, onPick, lit = [], noteFor }: ElevationProps) {
   const [box, width] = useWidth<HTMLDivElement>(bare ? 240 : 960);
   const order: RunId[] = ["left", "back", "front", "right"];
   const runs = order.flatMap((id) => plan.runs.filter((run) => run.id === id && (!only || only === id)));
 
   const length = frontLength({ runs });
   const margin = bare ? { side: 0, bottom: 1 } : { side: 36, bottom: 30 };
-  const scale = fixedScale ?? Math.max(0.1, Math.min((width - margin.side * 2) / Math.max(length, 1), (height - margin.bottom) / TOP));
-  const start = bare ? 0 : (width - length * scale) / 2;
+  const scale = Math.max(0.1, Math.min((width - margin.side * 2) / Math.max(length, 1), (height - margin.bottom) / TOP));
+  const start = (width - length * scale) / 2;
   const floor = TOP * scale;
   // A long kitchen is limited by the width; then the drawing gives the spare height back to the page.
-  const drawnHeight = fixedScale ? height : Math.min(height, floor + margin.bottom);
+  const drawnHeight = Math.min(height, floor + margin.bottom);
   const starts = runs.map((_, i) => start + runs.slice(0, i).reduce((sum, run) => sum + run.length + FOLD, 0) * scale);
 
   return (
