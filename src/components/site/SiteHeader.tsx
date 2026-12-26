@@ -18,6 +18,7 @@ export function SiteHeader() {
         {LINKS.map(({ href, label }) => (
           <Link key={href} href={href} aria-current={path === href ? "page" : undefined}>{label}</Link>
         ))}
+        <Link href="/admin" className="office-link">Shop office</Link>
       </nav>
     </header>
   );

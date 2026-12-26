@@ -7,6 +7,7 @@
 .site-header nav { display: flex; align-items: center; gap: 28px; }
 .site-header nav a { color: var(--ink-2); text-decoration: none; }
 .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--ink); }
+.site-header .office-link { padding: 6px 14px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); }
 
 .site-footer { display: grid; grid-template-columns: 1fr auto; gap: 32px; padding: 48px 32px 32px; border-top: 1px solid var(--line); background: var(--frame); }
 .site-footer p { color: var(--ink-2); }
@@ -202,9 +203,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 
 @media (max-width: 860px) {
   .site-header { height: 56px; padding: 0 16px; }
-  .site-header nav { gap: 16px; }
+  .site-header nav { gap: 12px; }
   .site-header nav a:first-child { display: none; }
-  .wordmark { font-size: 17px; }
+  .site-header .office-link { padding: 5px 9px; }
+  .wordmark { font-size: 17px; max-width: 100px; line-height: 1.15; }
   .site-footer { grid-template-columns: 1fr; padding: 32px 16px; }
   .drawings { padding: 16px 16px 24px; }
   .drawing-head { flex-direction: column; align-items: stretch; gap: 10px; }
