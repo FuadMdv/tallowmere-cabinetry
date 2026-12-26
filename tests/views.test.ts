@@ -64,16 +64,16 @@ describe("the office home", () => {
   const home = homeView(year, EARLIER_MONTHS, SEED_BOOKS, owner);
 
   it("puts the kitchen that can go out first, then the late calls", () => {
-    expect(home.queue.map((quote) => quote.name)).toEqual(["Joanna Pike", "Walter Quinn", "Theo Nakamura", "Ray Castellano", "Devon Marsh"]);
+    expect(home.queue.map((quote) => quote.name)).toEqual(["Ray Castellano", "Walter Quinn", "Theo Nakamura", "Joanna Pike", "Devon Marsh"]);
     expect(home.queue.map((quote) => quote.task)).toEqual(["send", "call", "call", "send", "measure"]);
     // Devon Marsh was visited yesterday; the deposit is three weeks old.
-    expect(home.queue.map((quote) => quote.days)).toEqual([1, 9, 9, 2, 1]);
+    expect(home.queue.map((quote) => quote.days)).toEqual([2, 9, 9, 1, 1]);
   });
 
-  it("offers the largest measured kitchen, then the next one, then nothing", () => {
+  it("offers the measured kitchen that waited longest, then the next one, then nothing", () => {
     const without = (...names: string[]) => homeView(year.filter((quote) => !names.includes(quote.contact.name)), EARLIER_MONTHS, SEED_BOOKS, owner).ready;
-    expect(home.ready?.name).toBe("Joanna Pike");
-    expect(without("Joanna Pike")?.name).toBe("Ray Castellano");
+    expect(home.ready?.name).toBe("Ray Castellano");
+    expect(without("Ray Castellano")?.name).toBe("Joanna Pike");
     expect(without("Joanna Pike", "Ray Castellano")).toBeNull();
   });
 

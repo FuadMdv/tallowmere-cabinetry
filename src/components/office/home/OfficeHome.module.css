@@ -1,20 +1,19 @@
-/* The first screen is the photo and the three figures of the year; their chart follows below. */
+/* The first screen is the drawing and the three figures of the year; their chart follows below. */
 .home { display: flex; flex-direction: column; gap: 16px; padding: 0 24px 24px; }
 
 .head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 4px 0; }
 .head h1 { font-size: 34px; line-height: 40px; font-weight: 500; letter-spacing: -0.035em; }
 .head p { color: var(--ink-2); }
 
-.scene { position: relative; height: calc(100dvh - 236px); min-height: 540px; border-radius: 22px; background: var(--mark-empty); overflow: hidden; }
-.scene > img { width: 100%; height: 100%; object-fit: cover; animation: appear 0.35s ease-out; }
+.scene { display: grid; grid-template: auto auto / minmax(0, 1fr) 344px;  border: 1px solid var(--line-strong); border-radius: 18px; background: var(--paper); overflow: hidden; }
+.drawing { display: grid; align-items: center; min-width: 0; padding: 34px 20px 22px; background: var(--soft); animation: appear 0.35s ease-out; }
 @keyframes appear { from { opacity: 0; } }
 
-.card { position: absolute; top: 16px; right: 16px; width: 344px; padding: 22px; border-radius: 16px; background: var(--paper); box-shadow: 0 10px 32px rgb(20 23 26 / 14%); }
+.card { padding: 26px 24px; border-left: 1px solid var(--line); }
 
 @media (max-width: 1100px) {
-  .scene { display: flex; flex-direction: column; height: auto; min-height: 0; border-radius: 18px; background: none; }
-  .scene > img { height: 260px; border-radius: 18px; }
-  .card { position: relative; top: auto; right: auto; width: auto; margin: -44px 12px 0; }
+  .scene { display: flex; flex-direction: column; height: auto; min-height: 0; }
+  .card { border-left: 0; }
 }
 @media (max-width: 860px) {
   .home { padding-inline: 12px; }
@@ -25,7 +24,7 @@
   .head a span { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scene > img { animation: none; }
+  .drawing { animation: none; }
 }
 
 /* The two kinds of quote in the card share their first lines. */

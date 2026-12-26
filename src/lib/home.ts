@@ -15,7 +15,8 @@ export type WaitingQuote = {
   id: string;
   name: string;
   kitchenName: string;
-  look: Pick<Kitchen, "door" | "finish">;
+  /** With the measured sizes, once the office has them. */
+  kitchen: Kitchen;
   task: Task;
   step: string;
   value: number;
@@ -54,7 +55,7 @@ function waitingQuote(quote: Quote): WaitingQuote {
     id: quote.id,
     name: quote.contact.name,
     kitchenName: kitchenName(quote.kitchen),
-    look: { door: quote.kitchen.door, finish: quote.kitchen.finish },
+    kitchen: quote.final?.kitchen ?? quote.kitchen,
     task: taskOf(quote),
     step: short ?? text,
     value: valueOf(quote),
@@ -77,9 +78,9 @@ const URGENCY: NextStep["tone"][] = ["bad", "accent", "quiet"];
 const toneOf = (quote: Quote) => nextStep(quote, TODAY).tone;
 const byUrgency = (a: Quote, b: Quote) => URGENCY.indexOf(toneOf(a)) - URGENCY.indexOf(toneOf(b)) || valueOf(b) - valueOf(a);
 
-/** The largest kitchen that is measured and still waits for its final quote. */
+/** Of the measured kitchens, the one that has waited longest for its final quote. */
 function readyQuote(quotes: Quote[], books: PriceBook[], person: Person): ReadyQuote | null {
-  const [quote] = quotes.filter((q) => q.status === "measured" && q.final).sort((a, b) => valueOf(b) - valueOf(a));
+  const [quote] = quotes.filter((q) => q.status === "measured" && q.final).sort((a, b) => waitsSince(a).localeCompare(waitsSince(b)));
   const book = quote && books.find(({ version }) => version === quote.bookVersion);
   if (!quote?.final || !book) return null;
   return {

@@ -3,9 +3,10 @@
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { FinishPhoto } from "@/components/kitchen/FinishPhoto";
+import { Elevation } from "@/components/kitchen/Elevation";
 import { longDate, TODAY } from "@/lib/clock";
 import type { HomeView, WaitingQuote } from "@/lib/home";
+import { planKitchen } from "@/lib/layout";
 import { KitchenStrip } from "./KitchenStrip";
 import styles from "./OfficeHome.module.css";
 import { QuoteToSend } from "./QuoteToSend";
@@ -23,7 +24,7 @@ const headline = (quote?: WaitingQuote, isSent?: boolean) => {
   return `${first} has not answered yet`;
 };
 
-/** The kitchen that needs an answer fills the screen. The others wait in a strip under it. */
+/** The kitchen that needs an answer, drawn to scale. The others wait in a strip under it. */
 export function OfficeHome({ view: { sales, ready, queue } }: { view: HomeView }) {
   const [chosenId, setChosenId] = useState(queue[0]?.id);
   const [sentId, setSentId] = useState<string | null>(null);
@@ -40,7 +41,7 @@ export function OfficeHome({ view: { sales, ready, queue } }: { view: HomeView }
       </header>
       {chosen && (
         <section className={styles.scene} aria-label="Quotes that need you">
-          <FinishPhoto key={chosen.id} look={chosen.look} width={1180} height={640} alt={`A kitchen in this finish: ${chosen.kitchenName}`} />
+          <div className={styles.drawing} key={chosen.id}><Elevation plan={planKitchen(chosen.kitchen)} look={chosen.kitchen} height={330} /></div>
           <div className={styles.card}>
             {canSend ? <QuoteToSend ready={ready} isSent={sentId === ready.id} onSent={() => setSentId(ready.id)} /> : <WaitingCard key={chosen.id} quote={chosen} />}
           </div>

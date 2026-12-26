@@ -15,7 +15,7 @@ Public site
 - **Quote** (`/quote`): the drawing, free visit times, the $250 deposit through Stripe Checkout.
 
 Office (`/admin`, the address opens here; the public site is at `/site`)
-- **Home**: the kitchen whose quote is ready to send, as a photo in its finish, with its price. The other kitchens that wait stand below it; press one to open it. Under them, three figures of the year (quoted, became orders, share won); press one and the chart draws it month by month, next to the year before. "Changed by the visit" opens the price of every change; switch one off and the quote is priced again.
+- **Home**: the kitchen whose quote is ready to send, drawn to scale from its measured sizes, with its price. The other kitchens that wait stand below it; press one to open it. Under them, three figures of the year (quoted, became orders, share won); press one and the chart draws it month by month, next to the year before. "Changed by the visit" opens the price of every change; switch one off and the quote is priced again.
 - **Quotes**: all open money laid end to end, a longer piece for a larger kitchen. Below, who needs the shop first, with every kitchen drawn on its card in its own finish. The closed ones come with a year of quotes, a column for every week.
 - **One quote**: the final price inside the range the customer saw, the kitchen from the front or as a plan, and price lines that light up their cabinets.
 - **Measure visits**: the week, and the plan of the next room. The plan redraws while somebody types the measured sizes.
