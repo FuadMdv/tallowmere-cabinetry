@@ -1,22 +1,18 @@
 "use client";
 
-import { Plus } from "lucide-react";
-import Link from "next/link";
+import { Check } from "lucide-react";
 import { useState } from "react";
 import { Elevation } from "@/components/kitchen/Elevation";
-import { longDate, TODAY } from "@/lib/clock";
 import type { HomeView, WaitingQuote } from "@/lib/home";
+import type { Kitchen } from "@/lib/kitchen";
 import { planKitchen } from "@/lib/layout";
-import { KitchenStrip } from "./KitchenStrip";
+import { money, priceKitchen } from "@/lib/price";
+import { Inspector } from "./Inspector";
+import { NextStep } from "./NextStep";
 import styles from "./OfficeHome.module.css";
-import { QuoteToSend } from "./QuoteToSend";
-import { SalesCard } from "./SalesCard";
-import { WaitingCard } from "./WaitingCard";
 
-const headline = (quote?: WaitingQuote, isSent?: boolean) => {
-  if (!quote) return "Nobody is waiting";
+const headline = (quote: WaitingQuote) => {
   const first = quote.name.split(" ")[0];
-  if (isSent) return `${first}’s quote is on its way`;
   if (quote.task === "send") return `${first}’s kitchen is measured and priced`;
   if (quote.task === "measure") return `${first}’s kitchen needs its sizes`;
   if (quote.task === "refund") return `${first} paid twice`;
@@ -24,31 +20,53 @@ const headline = (quote?: WaitingQuote, isSent?: boolean) => {
   return `${first} has not answered yet`;
 };
 
-/** The kitchen that needs an answer, drawn to scale. The others wait in a strip under it. */
-export function OfficeHome({ view: { sales, ready, queue } }: { view: HomeView }) {
+/** An editor with one kitchen open: the drawing on its canvas, the choices on the right, the other waiting kitchens below. */
+export function OfficeHome({ view: { ready, queue } }: { view: HomeView }) {
   const [chosenId, setChosenId] = useState(queue[0]?.id);
-  const [sentId, setSentId] = useState<string | null>(null);
-  const chosen = queue.find((quote) => quote.id === chosenId) ?? queue[0];
-  const canSend = ready !== null && chosen?.id === ready.id;
+  /** Who got the last quote. A sent quote leaves the list and the next kitchen opens. */
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  /** Choices tried on the screen, while the customer is on the phone. Nothing of it is saved. */
+  const [trial, setTrial] = useState<Partial<Kitchen>>({});
+  const quote = queue.find(({ id }) => id === chosenId) ?? queue[0];
+  if (!quote) return <div className={styles.empty}><h1>Nobody is waiting</h1><p>Every open quote is with its customer.</p></div>;
+
+  const kitchen = { ...quote.kitchen, ...trial };
+  const change = priceKitchen(kitchen, quote.prices).total - priceKitchen(quote.kitchen, quote.prices).total;
+
+  function open(id: string) {
+    setChosenId(id);
+    setTrial({});
+    setSentTo(null);
+  }
+
   return (
-    <div className={styles.home}>
-      <header className={styles.head}>
-        <div>
-          <h1>{headline(chosen, sentId === chosen?.id)}</h1>
-          <p>{longDate(TODAY)}. {queue.length} {queue.length === 1 ? "quote needs" : "quotes need"} you.</p>
-        </div>
-        <Link href="/configurator" className="btn"><Plus /> <span>New design</span></Link>
+    <div className={styles.editor}>
+      <header className={styles.bar}>
+        <h1>{headline(quote)}</h1>
+        {sentTo && <p className={styles.sent} role="status"><Check /> Sent to {sentTo}</p>}
+        <NextStep key={quote.id} quote={quote} ready={ready?.id === quote.id ? ready : null} onSent={() => setSentTo(quote.name)} />
       </header>
-      {chosen && (
-        <section className={styles.scene} aria-label="Quotes that need you">
-          <div className={styles.drawing} key={chosen.id}><Elevation plan={planKitchen(chosen.kitchen)} look={chosen.kitchen} height={330} /></div>
-          <div className={styles.card}>
-            {canSend ? <QuoteToSend ready={ready} isSent={sentId === ready.id} onSent={() => setSentId(ready.id)} /> : <WaitingCard key={chosen.id} quote={chosen} />}
-          </div>
-          <KitchenStrip quotes={queue} chosenId={chosen.id} onChoose={setChosenId} />
-        </section>
-      )}
-      <SalesCard sales={sales} />
+      <div className={styles.canvas}>
+        <div className={styles.drawing} key={quote.id}><Elevation plan={planKitchen(kitchen)} look={kitchen} height={400} /></div>
+        <ul className={styles.sheets} aria-label="Quotes that need you">
+          {queue.map((other) => (
+            <li key={other.id}>
+              <button aria-pressed={other.id === quote.id} onClick={() => open(other.id)}>
+                <span><Elevation bare height={44} plan={planKitchen(other.kitchen)} look={other.kitchen} /></span>
+                <b>{other.name}</b>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Inspector
+        kitchen={kitchen}
+        price={money(quote.value + change)}
+        change={change}
+        isTrial={Object.keys(trial).length > 0}
+        onChange={(choice) => setTrial({ ...trial, ...choice })}
+        onReset={() => setTrial({})}
+      />
     </div>
   );
 }

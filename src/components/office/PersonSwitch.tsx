@@ -1,6 +1,5 @@
 "use client";
 
-import { ChevronsUpDown } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { send } from "@/lib/api-client";
 import { initialsOf, PEOPLE, type Person } from "@/lib/people";
@@ -17,10 +16,8 @@ export function PersonSwitch({ person }: { person: Person }) {
     router.refresh();
   };
   return (
-    <div className={styles.person}>
+    <div className={styles.person} title={`${person.name}, ${person.title.toLowerCase()}`}>
       <span className={styles.initials} aria-hidden>{initialsOf(person.name)}</span>
-      <span className={styles.name} aria-hidden><b>{person.name}</b><small>{person.title}</small></span>
-      <ChevronsUpDown />
       {/* The real select lies over the tile, so the menu is the one of the system. */}
       <select aria-label="Sample staff" value={person.id} onChange={(e) => switchTo(e.target.value)}>
         {PEOPLE.map(({ id, name, title }) => <option key={id} value={id}>{name}, {title.toLowerCase()}</option>)}

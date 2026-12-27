@@ -13,6 +13,6 @@ export default async function OfficePage() {
   // The home is about money, so the measurer starts from the visits.
   if (!can(person, "see-prices")) redirect("/admin/visits");
   const store = getStore();
-  const view = homeView(await store.quotes(), await store.earlierMonths(), await store.books(), person);
+  const view = homeView(await store.quotes(), await store.books(), person);
   return <OfficeHome view={view} />;
 }

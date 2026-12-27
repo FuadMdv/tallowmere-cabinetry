@@ -5,7 +5,6 @@ import { planKitchen } from "@/lib/layout";
 import { PEOPLE } from "@/lib/people";
 import { priceKitchen } from "@/lib/price";
 import { SEED_BOOKS, seedQuotes, yearOfQuotes } from "@/lib/seed";
-import { EARLIER_MONTHS } from "@/lib/seed-earlier";
 import { customerQuote, finalQuoteEmail, quoteDetail, quoteRow, visitCards } from "@/lib/views";
 import { quoteYear } from "@/lib/quote-weeks";
 import { priceSteps } from "@/lib/visit-changes";
@@ -61,17 +60,19 @@ it("drafts an email whose lines add up to the final price", () => {
 });
 
 describe("the office home", () => {
-  const home = homeView(year, EARLIER_MONTHS, SEED_BOOKS, owner);
+  const home = homeView(year, SEED_BOOKS, owner);
 
   it("puts the kitchen that can go out first, then the late calls", () => {
     expect(home.queue.map((quote) => quote.name)).toEqual(["Ray Castellano", "Walter Quinn", "Theo Nakamura", "Joanna Pike", "Devon Marsh"]);
     expect(home.queue.map((quote) => quote.task)).toEqual(["send", "call", "call", "send", "measure"]);
-    // Devon Marsh was visited yesterday; the deposit is three weeks old.
-    expect(home.queue.map((quote) => quote.days)).toEqual([2, 9, 9, 1, 1]);
+  });
+
+  it("carries the prices each quote was made with, so a choice can be priced on the screen", () => {
+    for (const quote of home.queue) expect(priceKitchen(quote.kitchen, quote.prices).total).toBe(quote.value);
   });
 
   it("offers the measured kitchen that waited longest, then the next one, then nothing", () => {
-    const without = (...names: string[]) => homeView(year.filter((quote) => !names.includes(quote.contact.name)), EARLIER_MONTHS, SEED_BOOKS, owner).ready;
+    const without = (...names: string[]) => homeView(year.filter((quote) => !names.includes(quote.contact.name)), SEED_BOOKS, owner).ready;
     expect(home.ready?.name).toBe("Ray Castellano");
     expect(without("Ray Castellano")?.name).toBe("Joanna Pike");
     expect(without("Joanna Pike", "Ray Castellano")).toBeNull();

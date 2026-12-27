@@ -1,21 +1,22 @@
-.shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100dvh; background: var(--paper); }
+/* The menu is a narrow rail, so the drawing gets the window. */
+.shell { display: grid; grid-template-columns: 92px minmax(0, 1fr); min-height: 100dvh; background: var(--paper); }
 
-.side { position: sticky; top: 0; display: flex; flex-direction: column; height: 100dvh; padding: 14px; border-right: 1px solid var(--line-strong); background: var(--frame); overflow-y: auto; }
-.side nav { flex: 1; }
+.side { position: sticky; top: 0; display: flex; flex-direction: column; align-items: center; height: 100dvh; padding: 14px 8px; border-right: 1px solid var(--line); overflow-y: auto; }
+.side nav { flex: 1; width: 100%; padding-top: 14px; }
 
-.brand { display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 550; letter-spacing: -0.015em; text-decoration: none; }
-.side .brand { padding: 8px 8px 4px; }
-.brand span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--accent); color: #fff; }
+.brand { display: flex; align-items: center; gap: 11px; font-size: 17px; letter-spacing: -0.015em; text-decoration: none; }
+.brand span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--accent); color: #fff; }
 .brand svg { stroke-width: 1.75; }
+.side .brand b { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.side section { padding: 18px 0 14px; }
-.side section + section { border-top: 1px solid var(--line-strong); }
-.side h2 { padding: 0 11px 8px; font-size: 14px; font-weight: 450; color: var(--ink-3); }
-.side section a { display: flex; align-items: center; gap: 11px; height: 38px; padding: 0 11px; border: 1px solid transparent; border-radius: 10px; color: var(--ink-2); text-decoration: none; }
+.side section { padding: 8px 0; }
+.side section + section { border-top: 1px solid var(--line); }
+.side section a { display: grid; justify-items: center; gap: 3px; margin: 4px 0; padding: 8px 0 7px; border-radius: 12px; color: var(--ink-2); font-size: 14px; text-decoration: none; }
 .side section a:hover { color: var(--ink); }
-.side section a[aria-current] { border-color: var(--line-strong); background: var(--paper); color: var(--ink); font-weight: 500; }
-.side section svg { stroke-width: 1.75; }
-.side section b { margin-left: auto; font: 450 15px var(--sans); }
+.side section a[aria-current] { background: var(--frame); color: var(--ink); font-weight: 500; }
+.side section span { position: relative; }
+.side section svg { display: block; width: 21px; height: 21px; }
+.side section b { position: absolute; left: 100%; top: -5px; margin-left: 3px; font-size: 14px; font-weight: 500; color: var(--accent-strong); }
 
 .main { min-width: 0; }
 .column { width: 100%; max-width: 1480px; margin-inline: auto; padding: 24px 28px 56px; }

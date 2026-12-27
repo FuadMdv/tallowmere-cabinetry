@@ -19,7 +19,7 @@ export function OfficeShell({ groups, person, children }: ShellProps) {
   const isHome = path === HOME;
   const isCurrent = (href: string) => (href === HOME ? isHome : path.startsWith(href));
   const tabs = groups.flatMap((group) => group.links).filter((link) => link.href.startsWith(HOME));
-  const brand = <Link href={HOME} className={styles.brand}><span><PanelsTopLeft /></span>Tallowmere</Link>;
+  const brand = <Link href={HOME} className={styles.brand}><span><PanelsTopLeft /></span><b>Tallowmere</b></Link>;
 
   return (
     <div className={`office ${styles.shell}`}>
@@ -27,11 +27,10 @@ export function OfficeShell({ groups, person, children }: ShellProps) {
         {brand}
         <nav aria-label="Office">
           {groups.map(({ title, links }) => (
-            <section key={title}>
-              <h2>{title}</h2>
-              {links.map(({ href, label, icon, count }) => (
+            <section key={title} aria-label={title}>
+              {links.map(({ href, label, shortLabel, icon, count }) => (
                 <Link key={href} href={href} aria-current={isCurrent(href) ? "page" : undefined}>
-                  {icon}{label}{count ? <b>{count}</b> : null}
+                  <span>{icon}{count ? <b>{count}</b> : null}</span>{shortLabel ?? label}
                 </Link>
               ))}
             </section>

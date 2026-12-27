@@ -2,7 +2,7 @@ import { addDays, TODAY } from "./clock";
 import type { Quote } from "./quotes";
 import { valueOf } from "./views";
 
-// Twelve full months of sales for the chart of the office home, with the same months a year before.
+// Twelve full months of sales for the chart of the sales page, with the same months a year before.
 // Recent months are counted from the quotes; what came before this program is a short table of totals.
 
 /** `month` is "2026-10". An order or a loss belongs to the month of the answer, not of the quote. */

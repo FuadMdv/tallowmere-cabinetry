@@ -1,13 +1,12 @@
-import { daysBetween, TODAY } from "./clock";
+import { TODAY } from "./clock";
 import type { Kitchen } from "./kitchen";
 import type { Person } from "./people";
 import type { Prices } from "./price";
 import type { PriceBook } from "./price-books";
 import { nextStep, type NextStep, type Quote } from "./quotes";
-import { salesYear, type MonthTotals, type SalesYear } from "./sales-months";
 import { finalQuoteEmail, kitchenName, quoteDetail, valueOf } from "./views";
 
-// The morning screen: the kitchens that wait for the office today, the measured one that can go out, and the year of sales.
+// The morning screen: the kitchens that wait for the office today, and the measured one that can go out.
 
 /** What the office has to do for a waiting quote. The list shows an icon for each. */
 export type Task = "call" | "send" | "measure" | "visit" | "refund";
@@ -18,9 +17,9 @@ export type WaitingQuote = {
   /** With the measured sizes, once the office has them. */
   kitchen: Kitchen;
   task: Task;
-  step: string;
   value: number;
-  days: number;
+  /** Of the price book the quote was made with, to price a choice again on the screen. */
+  prices: Prices;
 };
 
 /** A measured quote with everything the browser needs to price it again. */
@@ -36,30 +35,27 @@ export type ReadyQuote = {
 };
 
 /** `queue` is in the order of work; the measured quote in `ready` is one of them. */
-export type HomeView = { sales: SalesYear; ready: ReadyQuote | null; queue: WaitingQuote[] };
+export type HomeView = { ready: ReadyQuote | null; queue: WaitingQuote[] };
 
-export function homeView(quotes: Quote[], earlier: MonthTotals[], books: PriceBook[], person: Person): HomeView {
+export function homeView(quotes: Quote[], books: PriceBook[], person: Person): HomeView {
   const ready = readyQuote(quotes, books, person);
   const isReady = (quote: Quote) => quote.id === ready?.id;
   const toDo = quotes.filter((quote) => toneOf(quote) !== "quiet").sort(byUrgency);
   return {
-    sales: salesYear(quotes, earlier),
     ready,
-    queue: [...toDo.filter(isReady), ...toDo.filter((quote) => !isReady(quote))].map(waitingQuote),
+    queue: [...toDo.filter(isReady), ...toDo.filter((quote) => !isReady(quote))].map((quote) => waitingQuote(quote, books)),
   };
 }
 
-function waitingQuote(quote: Quote): WaitingQuote {
-  const { short, text } = nextStep(quote, TODAY);
+function waitingQuote(quote: Quote, books: PriceBook[]): WaitingQuote {
   return {
     id: quote.id,
     name: quote.contact.name,
     kitchenName: kitchenName(quote.kitchen),
     kitchen: quote.final?.kitchen ?? quote.kitchen,
     task: taskOf(quote),
-    step: short ?? text,
     value: valueOf(quote),
-    days: daysBetween(waitsSince(quote), TODAY),
+    prices: books.find(({ version }) => version === quote.bookVersion)!.prices,
   };
 }
 
