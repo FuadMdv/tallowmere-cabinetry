@@ -11,7 +11,7 @@ The problem: people ask "how much?", and the shop spends an evening on every rou
 Public site
 - **Configurator** (`/configurator`): front view and plan, both to scale. Every wall length becomes real boxes of 12 to 36 inches. Click a cabinet to change its front; the drawing and the price follow.
 - **Home**: the price builder. Move one wall, change the door or the finish, and the price follows.
-- **Styles, Process**: one large door in every style and finish, and the four steps of a job on one line.
+- **Styles, Process**: one large door in every style and finish, and the eight weeks of a job as a slider: the kitchen goes from bare walls to the last door on the drawing, with the four days the customer is needed.
 - **Quote** (`/quote`): the drawing, free visit times, the $250 deposit through Stripe Checkout.
 
 Office (`/admin`, the address opens here; the public site is at `/site`)

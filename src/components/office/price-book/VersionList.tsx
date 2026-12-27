@@ -9,7 +9,8 @@ type VersionsProps = { books: PriceBook[]; used: Record<string, number>; kitchen
 /** Every version with what the same kitchen costs in it. */
 export function VersionList({ books, used, kitchen, chosen, onChoose }: VersionsProps) {
   return (
-    <div className={styles.versions} aria-label="Versions" role="group">
+    <details className={styles.versions}>
+      <summary>All {books.length} versions</summary>
       {books.toReversed().map(({ version, startsOn, note, prices }) => (
         <button key={version} aria-pressed={version === chosen} onClick={() => onChoose(version)}>
           <span><b>{version}</b><small>From {fullDate(startsOn)}. {note}</small></span>
@@ -17,6 +18,6 @@ export function VersionList({ books, used, kitchen, chosen, onChoose }: Versions
           <b>{money(priceKitchen(kitchen, prices).total)}</b>
         </button>
       ))}
-    </div>
+    </details>
   );
 }

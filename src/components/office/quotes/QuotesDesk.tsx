@@ -13,6 +13,8 @@ import styles from "./QuotesDesk.module.css";
 
 type DeskProps = { rows: QuoteRow[]; year: QuoteWeek[] };
 
+const WAITING = "Waiting for the customer or the visit";
+
 /** Closed quotes shown before "Show all". */
 const LATEST = 12;
 
@@ -22,6 +24,7 @@ const needsUs = (row: QuoteRow) => row.step.tone !== "quiet";
 
 export function QuotesDesk({ rows, year }: DeskProps) {
   const [showsClosed, setShowsClosed] = useState(false);
+  const [wantsWaiting, setWantsWaiting] = useState(false);
   const [showsAll, setShowsAll] = useState(false);
   const [stage, setStage] = useState<Status | null>(null);
   /** The Monday of the week chosen in the chart. */
@@ -36,11 +39,15 @@ export function QuotesDesk({ rows, year }: DeskProps) {
   const closed = found.filter((row) => (week ? row.week === week : !isOpen(row)));
   const listed = showsAll || week || words ? closed : closed.slice(0, LATEST);
 
+  const waiting = open.filter((row) => !needsUs(row));
+  // A search or a chosen stage has asked for them already, and with nothing to do they are all there is.
+  const showsWaiting = wantsWaiting || Boolean(words || stage) || waiting.length === open.length;
+
   const groups: QuoteGroup[] = showsClosed
     ? [{ title: week ? `Made ${weekName(week)}` : "Closed, newest first", rows: listed, count: closed.length }]
     : [
         group("Need you", open.filter(needsUs)),
-        group("Waiting for the customer or the visit", open.filter((row) => !needsUs(row))),
+        ...(showsWaiting ? [group(WAITING, waiting)] : []),
       ];
 
   return (
@@ -63,6 +70,7 @@ export function QuotesDesk({ rows, year }: DeskProps) {
         onPoint={setPointedAt}
       />
       {!groups.some(({ rows: list }) => list.length) && <p className={styles.empty}>{week && !words ? "No quote was made in this week. Choose another one in the chart." : "No quote matches. Try another name, or clear the search."}</p>}
+      {!showsClosed && !showsWaiting && <button className="btn" onClick={() => setWantsWaiting(true)}>Show {waiting.length} that wait for the customer or the visit</button>}
       {showsClosed && week && <button className="btn" onClick={() => setWeek(null)}>Show the whole year</button>}
       {showsClosed && !week && listed.length < closed.length && <button className="btn" onClick={() => setShowsAll(true)}>Show all {closed.length} closed quotes</button>}
     </>

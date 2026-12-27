@@ -1,4 +1,6 @@
 .versions { margin: 44px -14px 0; }
+.versions summary { width: fit-content; padding: 8px 14px; color: var(--ink-2); list-style: none; cursor: pointer; }
+.versions summary:hover { color: var(--ink); }
 .versions button { display: grid; grid-template-columns: minmax(0, 1fr) 90px 90px; align-items: center; gap: 20px; width: 100%; min-height: 64px; padding: 0 14px; border: 0; border-radius: 11px; background: none; color: var(--ink-2); text-align: right; line-height: 1.4; }
 .versions button:hover { background: var(--soft); }
 .versions button[aria-pressed="true"] { background: var(--frame); }
