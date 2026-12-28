@@ -22,6 +22,8 @@
   --good: #0b7a4b;          /* money gained, done */
   --bad: #9c1414;           /* late, lost, blocked */
 
+  --float: 0 1px 2px rgb(20 23 28 / 0.08), 0 10px 28px rgb(20 23 28 / 0.09); /* a card over the canvas */
+
   --sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 }
 
@@ -43,14 +45,14 @@ svg.lucide { width: 18px; height: 18px; flex: none; stroke-width: 1.6; }
 
 /* ---------- Page ---------- */
 
-.search { display: flex; align-items: center; gap: 9px; width: 280px; height: 38px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--frame); color: var(--ink-3); }
+/* The canvas a drawing lies on. Its color is the paper of everything drawn there. */
+.dots { background: radial-gradient(#cfd2d6 1.1px, transparent 1.3px) 0 0 / 22px 22px #f4f5f6; --paper: #f4f5f6; }
+/* A white sheet on the canvas. */
+.sheet { border-radius: 16px; background: #fff; box-shadow: var(--float); --paper: #fff; }
+
+.search { display: flex; align-items: center; gap: 9px; width: 100%; height: 40px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--frame); color: var(--ink-3); }
 .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); }
 .search:focus-within { border-color: var(--ink-3); background: var(--paper); }
-
-.page-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
-.page-head h1 { font-size: 30px; line-height: 38px; font-weight: 500; letter-spacing: -0.03em; }
-.page-head > div > p { color: var(--ink-2); }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ---------- Controls ---------- */
 
@@ -70,9 +72,3 @@ svg.lucide { width: 18px; height: 18px; flex: none; stroke-width: 1.6; }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 0 24px; }
 .drawer-body { padding: 16px 24px 24px; }
 .drawer .btn { height: 44px; border-radius: 11px; }
-
-@media (max-width: 860px) {
-  .page-head { flex-direction: column; align-items: stretch; gap: 14px; }
-  .page-head h1 { font-size: 26px; line-height: 32px; }
-  .search { width: 100%; }
-}

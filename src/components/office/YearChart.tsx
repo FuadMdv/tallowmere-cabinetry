@@ -23,17 +23,10 @@ export function YearChart({ weeks, chosen, onChoose }: ChartProps) {
   /** The scale ends at the first round step above the best week. */
   const top = TICK * Math.max(1, Math.ceil(Math.max(...weeks.map((week) => week.quoted)) / TICK));
   const chosenIndex = weeks.findIndex((week) => week.monday === chosen);
-  // The totals follow the list below: the chosen week, or the whole year.
-  const counted = chosenIndex < 0 ? weeks : [weeks[chosenIndex]];
-  const sum = (key: "quoted" | "ordered") => counted.reduce((total, week) => total + week[key], 0);
   const ticks = Array.from({ length: top / TICK + 1 }, (_, i) => i * TICK);
 
   return (
-    <section className={styles.chartSection} aria-label="Quotes by week">
-      <div className={styles.totals}>
-        <p><strong>{money(sum("quoted"))}</strong> quoted {chosen ? weekName(chosen) : "in a year"}</p>
-        <p><i data-kind="ordered" /><b>{money(sum("ordered"))}</b> became orders</p>
-      </div>
+    <section aria-label="Quotes by week">
       <div className={styles.chart}>
         <div className={styles.money} aria-hidden>
           {ticks.map((tick) => <span key={tick} style={{ bottom: `${(tick / top) * 100}%` }}>{tick ? `$${tick / 1000}k` : "$0"}</span>)}

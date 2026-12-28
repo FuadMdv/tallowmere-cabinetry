@@ -16,6 +16,7 @@ export function PriceLines({ price, showsTotal, cost, pointedAt, onPoint }: Line
   const left = cost === null ? 0 : price.total - cost;
   return (
     <section aria-label="What the price is made of">
+      <h2>Made of</h2>
       <ul className={styles.lines} onMouseLeave={() => onPoint(null)}>
         {price.lines.map(({ id, label, detail, amount }) => (
           <li key={id} data-lit={pointedAt === id || undefined} onMouseEnter={() => onPoint(id)}>

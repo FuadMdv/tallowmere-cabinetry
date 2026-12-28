@@ -13,7 +13,7 @@ export function QuoteRequest({ kitchen, range }: { kitchen: Kitchen; range: Rang
   const [shown, setShown] = useState(range);
   return (
     <div className="quote-page">
-      <div>
+      <div className="dots">
         <h1 className="medium">Your kitchen, ready to measure</h1>
         <div className="quote-range">
           <strong>{moneyRange(shown)}</strong>

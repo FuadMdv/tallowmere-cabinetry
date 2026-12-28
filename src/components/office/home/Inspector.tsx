@@ -3,25 +3,18 @@ import { DOORS, EXTRAS, FINISHES, type Extra, type Finish, type Kitchen } from "
 import { money } from "@/lib/price";
 import styles from "./Inspector.module.css";
 
-type InspectorProps = {
-  kitchen: Kitchen;
-  price: string;
-  change: number;
-  isTrial: boolean;
-  onChange: (choice: Partial<Kitchen>) => void;
-  onReset: () => void;
-};
+type InspectorProps = { kitchen: Kitchen; onChange: (choice: Partial<Kitchen>) => void };
 
 /** "Cup pulls" is too long for a button; the row already says what it is about. */
 const HANDLES: Record<Kitchen["hardware"], string> = { knob: "Knobs", cup: "Cups", bar: "Bars", push: "None" };
 const DOOR_NAMES = Object.fromEntries(Object.entries(DOORS).map(([id, { name }]) => [id, name === "Beadboard" ? "Bead" : name])) as Record<Kitchen["door"], string>;
 
 /** What the kitchen is made of. Every choice redraws it and moves the price. */
-export function Inspector({ kitchen, price, change, isTrial, onChange, onReset }: InspectorProps) {
+export function Inspector({ kitchen, onChange }: InspectorProps) {
   const { door, finish, hardware, extras } = kitchen;
   const toggle = (extra: Extra) => onChange({ extras: extras.includes(extra) ? extras.filter((other) => other !== extra) : [...extras, extra] });
   return (
-    <aside className={styles.panel} aria-label="Choices of this kitchen">
+    <>
       <section>
         <h2>Finish <span>{FINISHES[finish].name}</span></h2>
         <div className={styles.finishes}>
@@ -38,14 +31,21 @@ export function Inspector({ kitchen, price, change, isTrial, onChange, onReset }
           <button key={id} className={styles.extra} role="switch" aria-checked={extras.includes(id)} onClick={() => toggle(id)}>{EXTRAS[id].name}<i /></button>
         ))}
       </section>
-      <footer>
-        <p>{isTrial ? "Trial price, not saved" : "Price"}</p>
-        <strong>{price}</strong>
-        <div>
-          {isTrial && <><span>{change === 0 ? "Same price" : `${change > 0 ? "+" : ""}${money(change)}`}</span><button onClick={onReset}><RotateCcw /> Put back</button></>}
-        </div>
-      </footer>
-    </aside>
+    </>
+  );
+}
+
+type TrialPriceProps = { price: number; change: number; isTrial: boolean; onReset: () => void };
+
+export function TrialPrice({ price, change, isTrial, onReset }: TrialPriceProps) {
+  return (
+    <>
+      <p>{isTrial ? "Trial price, not saved" : "Price"}</p>
+      <strong>{money(price)}</strong>
+      <div className={styles.trial}>
+        {isTrial && <><span>{change === 0 ? "Same price" : `${change > 0 ? "+" : ""}${money(change)}`}</span><button onClick={onReset}><RotateCcw /> Put back</button></>}
+      </div>
+    </>
   );
 }
 

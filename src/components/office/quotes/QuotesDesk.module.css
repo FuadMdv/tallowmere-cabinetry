@@ -1,1 +1,7 @@
+.year { margin-bottom: 24px; padding: 24px 24px 12px 18px; }
+.sums { margin-bottom: 14px; }
+.sums div { display: flex; justify-content: space-between; padding: 6px 0; color: var(--ink-2); }
+.sums dd { font-weight: 500; color: var(--ink); }
+.act { font-weight: 550; color: var(--accent-strong); }
+.more { align-self: flex-start; background: #fff; }
 .empty { padding: 40px 0; color: var(--ink-3); }

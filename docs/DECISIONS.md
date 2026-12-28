@@ -27,3 +27,5 @@
 **Sales from before the program are twelve sums a year, not quotes.** `earlier_months` was copied once from the old books, and no policy lets staff change it. Months after February 2026 are always counted from the quotes.
 
 **The share won leaves open quotes out.** It is the money of the orders against all money that got an answer, in the month of the answer. Nobody knows yet how the open quotes end.
+
+**Every office page is the same editor.** A bar, a canvas, the settings on the right with one number at their foot. A quote, a week of visits and the price book open the way a drawing does, so there is one screen to learn.

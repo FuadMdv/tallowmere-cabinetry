@@ -16,8 +16,7 @@ const HOME = "/admin";
 
 export function OfficeShell({ groups, person, children }: ShellProps) {
   const path = usePathname();
-  const isHome = path === HOME;
-  const isCurrent = (href: string) => (href === HOME ? isHome : path.startsWith(href));
+  const isCurrent = (href: string) => (href === HOME ? path === HOME : path.startsWith(href));
   const tabs = groups.flatMap((group) => group.links).filter((link) => link.href.startsWith(HOME));
   const brand = <Link href={HOME} className={styles.brand}><span><PanelsTopLeft /></span><b>Tallowmere</b></Link>;
 
@@ -40,8 +39,7 @@ export function OfficeShell({ groups, person, children }: ShellProps) {
       </aside>
 
       <header className={styles.phoneBar}>{brand}{person}</header>
-      {/* The home runs to the edges of the window; the other pages sit in a column. */}
-      <main className={isHome ? styles.main : `${styles.main} ${styles.column}`}>{children}</main>
+      <main className={styles.main}>{children}</main>
 
       <nav className={styles.tabs} aria-label="Office, phone">
         {tabs.map(({ href, label, shortLabel, icon }) => (

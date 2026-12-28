@@ -41,7 +41,7 @@ export function Configurator({ start, prices }: { start: Kitchen; prices: Prices
 
   return (
     <div className="configurator">
-      <div className="drawings" ref={area}>
+      <div className="drawings dots" ref={area}>
         <section className="drawing" aria-label="Front view">
           <div className="drawing-head">
             <h1>Your kitchen, drawn to scale</h1>
@@ -63,7 +63,7 @@ export function Configurator({ start, prices }: { start: Kitchen; prices: Prices
             <KitchenPlan plan={plan} height={isNarrow ? 340 : 404} picked={picked} onPick={setPicked} />
           </section>
 
-          <div className="drawing-notes">
+          <div className="drawing-notes sheet">
             <section className="cabinet-card" aria-live="polite">
               {box ? (
                 <>

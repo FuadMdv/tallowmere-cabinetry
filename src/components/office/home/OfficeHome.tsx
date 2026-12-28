@@ -1,13 +1,13 @@
 "use client";
 
-import { Check } from "lucide-react";
 import { useState } from "react";
 import { Elevation } from "@/components/kitchen/Elevation";
 import type { HomeView, WaitingQuote } from "@/lib/home";
 import type { Kitchen } from "@/lib/kitchen";
 import { planKitchen } from "@/lib/layout";
-import { money, priceKitchen } from "@/lib/price";
-import { Inspector } from "./Inspector";
+import { priceKitchen } from "@/lib/price";
+import { Editor } from "../Editor";
+import { Inspector, TrialPrice } from "./Inspector";
 import { NextStep } from "./NextStep";
 import styles from "./OfficeHome.module.css";
 
@@ -40,14 +40,14 @@ export function OfficeHome({ view: { ready, queue } }: { view: HomeView }) {
   }
 
   return (
-    <div className={styles.editor}>
-      <header className={styles.bar}>
-        <h1>{headline(quote)}</h1>
-        {sentTo && <p className={styles.sent} role="status"><Check /> Sent to {sentTo}</p>}
-        <NextStep key={quote.id} quote={quote} ready={ready?.id === quote.id ? ready : null} onSent={() => setSentTo(quote.name)} />
-      </header>
-      <div className={styles.canvas}>
-        <div className={styles.drawing} key={quote.id}><Elevation plan={planKitchen(kitchen)} look={kitchen} height={400} /></div>
+    <Editor
+      title={headline(quote)}
+      note={sentTo && <span className="good" role="status">Sent to {sentTo}</span>}
+      actions={<NextStep key={quote.id} quote={quote} ready={ready?.id === quote.id ? ready : null} onSent={() => setSentTo(quote.name)} />}
+      panelLabel="Choices of this kitchen"
+      panel={<Inspector kitchen={kitchen} onChange={(choice) => setTrial({ ...trial, ...choice })} />}
+      footer={<TrialPrice price={quote.value + change} change={change} isTrial={Object.keys(trial).length > 0} onReset={() => setTrial({})} />}
+      strip={
         <ul className={styles.sheets} aria-label="Quotes that need you">
           {queue.map((other) => (
             <li key={other.id}>
@@ -58,15 +58,9 @@ export function OfficeHome({ view: { ready, queue } }: { view: HomeView }) {
             </li>
           ))}
         </ul>
-      </div>
-      <Inspector
-        kitchen={kitchen}
-        price={money(quote.value + change)}
-        change={change}
-        isTrial={Object.keys(trial).length > 0}
-        onChange={(choice) => setTrial({ ...trial, ...choice })}
-        onReset={() => setTrial({})}
-      />
-    </div>
+      }
+    >
+      <div className={styles.drawing} key={quote.id}><Elevation plan={planKitchen(kitchen)} look={kitchen} height={400} /></div>
+    </Editor>
   );
 }

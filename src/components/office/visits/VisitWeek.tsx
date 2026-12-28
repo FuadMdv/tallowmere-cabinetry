@@ -3,10 +3,10 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { KitchenPlan } from "@/components/kitchen/KitchenPlan";
-import { PageHead } from "@/components/ui";
-import { addDays, dayMonth, mondayOf, TODAY } from "@/lib/clock";
+import { addDays, clockTime, dayMonth, minutesBetween, mondayOf, NOW_TIME, shortDate, TODAY } from "@/lib/clock";
 import type { Kitchen } from "@/lib/kitchen";
 import type { VisitCard } from "@/lib/views";
+import { Editor } from "../Editor";
 import { planWhileMeasuring } from "../MeasureForm";
 import { VisitSheet } from "./VisitSheet";
 import { WeekStrip } from "./WeekStrip";
@@ -32,25 +32,33 @@ export function VisitWeek({ visits }: { visits: VisitCard[] }) {
   };
 
   return (
-    <>
-      <PageHead title="Measure visits" note={`${dayMonth(monday)} to ${dayMonth(days[4])}`}>
-        {late.length > 0 && <button className={styles.late} onClick={() => pick(late[0])}>{late.length === 1 ? "1 visit has" : `${late.length} visits have`} no sizes yet</button>}
-        <button className="btn" aria-label="Week before" onClick={() => setMonday(addDays(monday, -7))}><ChevronLeft /></button>
-        <button className="btn" aria-label="Week after" onClick={() => setMonday(addDays(monday, 7))}><ChevronRight /></button>
-      </PageHead>
-
-      <WeekStrip days={days} visits={week} pickedId={pickedId} onPick={pick} />
-
-      {picked ? (
-        <div className={styles.room}>
-          <KitchenPlan plan={planWhileMeasuring(measured ?? picked.kitchen, picked.kitchen)} height={500} />
-          <VisitSheet key={picked.quoteId} visit={picked} measured={measured} onMeasure={setMeasured} />
-        </div>
-      ) : (
-        <p className={styles.empty}>Choose a visit to see its room.</p>
-      )}
-    </>
+    <Editor
+      title="Measure visits"
+      note={`${dayMonth(monday)} to ${dayMonth(days[4])}`}
+      actions={
+        <>
+          {late.length > 0 && <button className={styles.late} onClick={() => pick(late[0])}>{late.length === 1 ? "1 visit has" : `${late.length} visits have`} no sizes yet</button>}
+          <button className="btn" aria-label="Week before" onClick={() => setMonday(addDays(monday, -7))}><ChevronLeft /></button>
+          <button className="btn" aria-label="Week after" onClick={() => setMonday(addDays(monday, 7))}><ChevronRight /></button>
+        </>
+      }
+      panelLabel="The chosen visit"
+      panel={picked ? <VisitSheet key={picked.quoteId} visit={picked} measured={measured} onMeasure={setMeasured} /> : <section><p className="quiet">Choose a visit to see its room.</p></section>}
+      footer={picked && <><p>{picked.date === TODAY ? "Today" : shortDate(picked.date)}</p><strong>{clockTime(picked.time)}</strong><small>{timeLeft(picked)}</small></>}
+      strip={<WeekStrip days={days} visits={week} pickedId={pickedId} onPick={pick} />}
+    >
+      {picked && <div className={styles.room}><KitchenPlan plan={planWhileMeasuring(measured ?? picked.kitchen, picked.kitchen)} height={500} /></div>}
+    </Editor>
   );
+}
+
+/** What the visit waits for: the hour of today, or the sizes. */
+function timeLeft({ date, time, isMeasured }: VisitCard): string {
+  if (isMeasured) return "Measured";
+  const minutes = minutesBetween(NOW_TIME, time);
+  if (date < TODAY || (date === TODAY && minutes < 0)) return "No sizes yet";
+  if (date > TODAY) return "About one hour";
+  return `In ${minutes < 90 ? `${minutes} minutes` : `${Math.round(minutes / 60)} hours`}`;
 }
 
 const byTime = (a: VisitCard, b: VisitCard) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`);

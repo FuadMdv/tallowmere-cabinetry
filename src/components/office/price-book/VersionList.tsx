@@ -1,4 +1,4 @@
-import { fullDate } from "@/lib/clock";
+import { dayMonth } from "@/lib/clock";
 import type { Kitchen } from "@/lib/kitchen";
 import { money, priceKitchen } from "@/lib/price";
 import type { PriceBook } from "@/lib/price-books";
@@ -9,15 +9,14 @@ type VersionsProps = { books: PriceBook[]; used: Record<string, number>; kitchen
 /** Every version with what the same kitchen costs in it. */
 export function VersionList({ books, used, kitchen, chosen, onChoose }: VersionsProps) {
   return (
-    <details className={styles.versions}>
-      <summary>All {books.length} versions</summary>
+    <div className={styles.versions} role="group" aria-label="Versions of the price book">
       {books.toReversed().map(({ version, startsOn, note, prices }) => (
-        <button key={version} aria-pressed={version === chosen} onClick={() => onChoose(version)}>
-          <span><b>{version}</b><small>From {fullDate(startsOn)}. {note}</small></span>
-          <span>{used[version]} quotes</span>
-          <b>{money(priceKitchen(kitchen, prices).total)}</b>
+        <button key={version} aria-pressed={version === chosen} title={note} onClick={() => onChoose(version)}>
+          <span>{version}, from {dayMonth(startsOn)}</span>
+          <strong>{money(priceKitchen(kitchen, prices).total)}</strong>
+          <small>{used[version]} quotes</small>
         </button>
       ))}
-    </details>
+    </div>
   );
 }

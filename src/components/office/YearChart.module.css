@@ -1,10 +1,3 @@
-.chartSection { min-width: 0; margin: 26px 0 40px; }
-
-.totals { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 24px; color: var(--ink-2); white-space: nowrap; }
-.totals strong { margin-right: 4px; font: 500 38px/1.1 var(--sans); letter-spacing: -0.04em; color: var(--ink); }
-.totals b { font: 500 16px var(--sans); color: var(--ink); }
-.totals i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 3px; background: var(--accent); }
-
 .chart { display: grid; grid-template-columns: 62px minmax(0, 1fr); }
 .money { position: relative; margin-bottom: 28px; font: 14px/1 var(--sans); color: var(--ink-3); }
 .money span { position: absolute; transform: translateY(50%); }
@@ -30,10 +23,9 @@
 .months span { position: absolute; transform: translateX(-50%); }
 
 @media (max-width: 860px) {
-  .totals { flex-direction: column; gap: 2px; }
   .chart { grid-template-columns: 50px minmax(0, 1fr); }
   .scroller { overflow-x: auto; scrollbar-width: none; }
   .year { width: 660px; }
-  /* A finger chooses a week, and the totals above show it. */
+  /* A finger chooses a week, and the panel shows it. */
   .note { display: none; }
 }

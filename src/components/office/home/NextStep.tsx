@@ -6,7 +6,6 @@ import { useState } from "react";
 import { Drawer } from "@/components/Drawer";
 import type { ReadyQuote, Task, WaitingQuote } from "@/lib/home";
 import { FinalQuoteLetter } from "../FinalQuoteLetter";
-import styles from "./OfficeHome.module.css";
 import { PriceAfterVisit } from "./PriceAfterVisit";
 
 const TASKS: Record<Task, { action: string; Icon: LucideIcon }> = {
@@ -25,10 +24,10 @@ export function NextStep({ quote: { id, task }, ready, onSent }: NextStepProps) 
   const close = () => setOpened(null);
   if (!ready) {
     const { action, Icon } = TASKS[task];
-    return <div className={styles.actions}><Link href={`/admin/quotes/${id}`} className="btn btn-primary"><Icon /> {action}</Link></div>;
+    return <Link href={`/admin/quotes/${id}`} className="btn btn-primary"><Icon /> {action}</Link>;
   }
   return (
-    <div className={styles.actions}>
+    <>
       <button className="btn" onClick={() => setOpened("price")}><Receipt /> What the visit changed</button>
       <button className="btn btn-primary" onClick={() => setOpened("letter")}><Mail /> Review and send</button>
       {opened === "price" && <Drawer title="Price after the visit" onClose={close}><PriceAfterVisit ready={ready} /></Drawer>}
@@ -37,6 +36,6 @@ export function NextStep({ quote: { id, task }, ready, onSent }: NextStepProps) 
           <FinalQuoteLetter quoteId={id} email={ready.email} onDone={() => { close(); onSent(); }} />
         </Drawer>
       )}
-    </div>
+    </>
   );
 }

@@ -18,22 +18,18 @@ type MoneyProps = {
 
 /** From the first design to the answer. */
 const STAGES: Status[] = ["new", "deposit", "measured", "sent"];
-const sum = (rows: QuoteRow[]) => rows.reduce((total, row) => total + row.value, 0);
+export const sum = (rows: QuoteRow[]) => rows.reduce((total, row) => total + row.value, 0);
 
 /** All open quotes laid end to end. The length of a piece is its price. */
 export function OpenMoney({ rows, stage, onStage, pointedAt, onPoint }: MoneyProps) {
   const stages = STAGES.map((status) => ({ status, rows: rows.filter((row) => row.status === status) })).filter((group) => group.rows.length);
   const widest = Math.max(...stages.map((group) => sum(group.rows)));
-  const waiting = sum(rows.filter((row) => row.step.tone !== "quiet"));
   return (
-    <section className={styles.money} aria-label="Open money by stage">
-      <div className={styles.head}>
-        <p><strong>{money(sum(rows))}</strong> in open quotes</p>
-        <p><i /><b>{money(waiting)}</b> needs you</p>
-      </div>
+    <section aria-label="Open money by stage">
+      <h2>By stage <span>{rows.length} open</span></h2>
       <div className={styles.stages}>
         {stages.map(({ status, rows: list }) => (
-          <div key={status} className={styles.stage} data-quiet={(stage && stage !== status) || undefined} style={{ flexGrow: sum(list), "--share": sum(list) / widest } as CSSProperties}>
+          <div key={status} className={styles.stage} data-quiet={(stage && stage !== status) || undefined} style={{ "--share": sum(list) / widest } as CSSProperties}>
             <div className={styles.band}>
               {list.map((row) => (
                 <Link
@@ -45,9 +41,8 @@ export function OpenMoney({ rows, stage, onStage, pointedAt, onPoint }: MoneyPro
                   style={{ flexGrow: row.value }}
                   onMouseEnter={() => onPoint(row.id)}
                   onMouseLeave={() => onPoint(null)}
-                >
-                  <span>{row.name} <b>{money(row.value)}</b></span>
-                </Link>
+                  title={`${row.name}, ${money(row.value)}`}
+                />
               ))}
             </div>
             <button aria-pressed={stage === status} onClick={() => onStage(stage === status ? null : status)}>

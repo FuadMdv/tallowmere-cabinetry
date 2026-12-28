@@ -1,43 +1,42 @@
 "use client";
 
-import { Ruler } from "lucide-react";
-import { clockTime, minutesBetween, NOW_TIME, shortDate, TODAY } from "@/lib/clock";
+import { MapPin, PencilRuler, Ruler, StickyNote } from "lucide-react";
 import type { Kitchen } from "@/lib/kitchen";
+import { feet, SIZE_LIMITS, SIZE_NAMES, type SizeKey } from "@/lib/layout";
 import { kitchenName, type VisitCard } from "@/lib/views";
 import { MeasureForm } from "../MeasureForm";
 import styles from "./VisitSheet.module.css";
 
 type SheetProps = { visit: VisitCard; measured: Kitchen | null; onMeasure: (measured: Kitchen | null) => void };
 
-/** What the measurer takes to the house: when, where and what to look out for. The sizes are on the plan. */
+/** What the measurer takes to the house: when, where and what to look out for. */
 export function VisitSheet({ visit, measured, onMeasure }: SheetProps) {
   const { kitchen, isMeasured, canMeasure } = visit;
   return (
-    <aside className={styles.sheet}>
-      <h2>{visit.name}</h2>
-      <p>{timeText(visit)}</p>
-      <p>{visit.area}</p>
-      <p>{kitchenName(kitchen)}</p>
-      {visit.note && <p className={styles.note}>{visit.note}</p>}
-
-      {measured ? (
-        <div className={styles.form}>
-          <MeasureForm quoteId={visit.quoteId} kitchen={kitchen} measured={measured} onChange={onMeasure} onDone={() => onMeasure(null)} />
-          <button className="btn" onClick={() => onMeasure(null)}>Cancel</button>
-        </div>
-      ) : (
-        <>
-          {canMeasure && <button className="btn btn-primary" onClick={() => onMeasure(kitchen)}><Ruler /> Enter the sizes</button>}
-          {!canMeasure && !isMeasured && <p className="quiet">You can enter the sizes on the day of the visit.</p>}
-        </>
-      )}
-    </aside>
+    <>
+      <section className={styles.visit}>
+        <h2>{visit.name}</h2>
+        <p><MapPin /> {visit.area}</p>
+        <p><PencilRuler /> {kitchenName(kitchen)}</p>
+        {visit.note && <p><StickyNote /> {visit.note}</p>}
+      </section>
+      <section className={styles.form}>
+        {measured ? (
+          <>
+            <MeasureForm quoteId={visit.quoteId} kitchen={kitchen} measured={measured} onChange={onMeasure} onDone={() => onMeasure(null)} />
+            <button className="btn" onClick={() => onMeasure(null)}>Cancel</button>
+          </>
+        ) : (
+          <>
+            <h2>Sizes <span>{isMeasured ? "Measured" : "From the customer"}</span></h2>
+            <dl>
+              {(Object.keys(SIZE_LIMITS[kitchen.layout]) as SizeKey[]).map((key) => <div key={key}><dt>{SIZE_NAMES[key]}</dt><dd>{feet(kitchen.sizes[key])}</dd></div>)}
+            </dl>
+            {canMeasure && <button className="btn btn-primary" onClick={() => onMeasure(kitchen)}><Ruler /> Enter the sizes</button>}
+            {!canMeasure && !isMeasured && <p className="quiet">You can enter the sizes on the day of the visit.</p>}
+          </>
+        )}
+      </section>
+    </>
   );
-}
-
-function timeText({ date, time }: VisitCard): string {
-  if (date !== TODAY) return `${shortDate(date)}, ${clockTime(time)}`;
-  const minutes = minutesBetween(NOW_TIME, time);
-  if (minutes < 0) return `Today, ${clockTime(time)}`;
-  return `Today, ${clockTime(time)}, in ${minutes < 90 ? `${minutes} minutes` : `${Math.round(minutes / 60)} hours`}`;
 }

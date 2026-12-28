@@ -3,12 +3,12 @@
 import { Check, Plus, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { PageHead } from "@/components/ui";
 import { send } from "@/lib/api-client";
 import { addDays, TODAY } from "@/lib/clock";
 import { DOORS, FINISHES, type Door, type Finish } from "@/lib/kitchen";
 import { money, priceKitchen, type PriceKey, type Prices } from "@/lib/price";
 import { bookOn, REFERENCE_KITCHEN, type PriceBook } from "@/lib/price-books";
+import { Editor } from "../Editor";
 import { PriceList } from "./PriceList";
 import { PricedKitchen } from "./PricedKitchen";
 import { VersionList } from "./VersionList";
@@ -55,45 +55,42 @@ export function PriceBookDesk({ books, used, canEdit }: DeskProps) {
   };
 
   return (
-    <>
-      <PageHead title={draft ? "New price book" : "Price book"} note={draft && "Old quotes keep their own prices."}>
-        {canEdit && !draft && <button className="btn btn-primary" onClick={startDraft}><Plus /> New version</button>}
-        {draft && <button className="btn" onClick={throwAway}><X /> Throw away</button>}
-      </PageHead>
-
-      <div className={styles.desk}>
-        <PriceList prices={prices} before={before?.prices} onChange={draft ? setPrice : undefined} />
-
-        <div className={styles.effect}>
-          <div className={styles.total}>
-            <strong>{money(total)}</strong>
-            <p>
-              for an L of 10′ by 8′ with install
-              {draft && <><br />{change === 0 ? "the same as today" : <><b>{change > 0 ? "+" : ""}{money(change)}</b> against today</>}</>}
-            </p>
-          </div>
-          <PricedKitchen kitchen={kitchen} prices={prices} />
-          <div className={styles.looks}>
-            <div className="segmented">
-              {(Object.keys(DOORS) as Door[]).map((key) => <button key={key} aria-pressed={key === door} onClick={() => setDoor(key)}>{DOORS[key].name}</button>)}
-            </div>
-            <div className="segmented">
-              {SAMPLE_FINISHES.map((key) => <button key={key} aria-pressed={key === finish} onClick={() => setFinish(key)}>{FINISHES[key].kind === "painted" ? "Paint" : FINISHES[key].name}</button>)}
-            </div>
-          </div>
-
-          {draft ? (
-            <div className={styles.publish}>
-              <label className="field">Starts on<input type="date" min={TODAY} value={draft.startsOn} onChange={(e) => setDraft({ ...draft, startsOn: e.target.value })} /></label>
-              <label className="field">Why prices change<input value={draft.note} maxLength={120} placeholder="Walnut went up" onChange={(e) => setDraft({ ...draft, note: e.target.value })} /></label>
-              <button className="btn btn-primary" disabled={draft.note.trim().length < 3 || !draft.startsOn} onClick={publish}><Check /> Publish</button>
-              {error && <p className="form-error" role="alert">{error}</p>}
-            </div>
-          ) : (
-            <VersionList books={books} used={used} kitchen={kitchen} chosen={version} onChoose={setVersion} />
-          )}
+    <Editor
+      title={draft ? "New price book" : "Price book"}
+      note={draft ? "Old quotes keep their own prices" : `Version ${version}`}
+      actions={
+        <>
+          {canEdit && !draft && <button className="btn btn-primary" onClick={startDraft}><Plus /> New version</button>}
+          {draft && <button className="btn" onClick={throwAway}><X /> Throw away</button>}
+        </>
+      }
+      panelLabel="Prices"
+      panel={<PriceList prices={prices} before={before?.prices} onChange={draft ? setPrice : undefined} />}
+      footer={
+        <>
+          <p>An L of 10′ by 8′, with install</p>
+          <strong>{money(total)}</strong>
+          <small>{change === 0 ? "Today’s price" : <><b className={change > 0 ? "bad" : "good"}>{change > 0 ? "+" : "−"}{money(Math.abs(change))}</b> against today</>}</small>
+        </>
+      }
+      strip={draft ? (
+        <div className={styles.publish}>
+          <label className="field">Starts on<input type="date" min={TODAY} value={draft.startsOn} onChange={(e) => setDraft({ ...draft, startsOn: e.target.value })} /></label>
+          <label className="field">Why prices change<input value={draft.note} maxLength={120} placeholder="Walnut went up" onChange={(e) => setDraft({ ...draft, note: e.target.value })} /></label>
+          <button className="btn btn-primary" disabled={draft.note.trim().length < 3 || !draft.startsOn} onClick={publish}><Check /> Publish</button>
+          {error && <p className="form-error" role="alert">{error}</p>}
+        </div>
+      ) : <VersionList books={books} used={used} kitchen={kitchen} chosen={version} onChoose={setVersion} />}
+    >
+      <div className={styles.looks}>
+        <div className="segmented">
+          {(Object.keys(DOORS) as Door[]).map((key) => <button key={key} aria-pressed={key === door} onClick={() => setDoor(key)}>{DOORS[key].name}</button>)}
+        </div>
+        <div className="segmented">
+          {SAMPLE_FINISHES.map((key) => <button key={key} aria-pressed={key === finish} onClick={() => setFinish(key)}>{FINISHES[key].kind === "painted" ? "Paint" : FINISHES[key].name}</button>)}
         </div>
       </div>
-    </>
+      <div className={styles.kitchen}><PricedKitchen kitchen={kitchen} prices={prices} /></div>
+    </Editor>
   );
 }

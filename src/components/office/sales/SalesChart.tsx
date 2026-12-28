@@ -9,12 +9,11 @@ import styles from "./SalesChart.module.css";
 const WIDTH = 1100;
 const HEIGHT = 300;
 
-type ChartProps = { title: string; months: string[]; measure: Measure; format: (n: number) => string; isShare: boolean };
+type ChartProps = { title: string; months: string[]; measure: Measure; format: (n: number) => string; isShare: boolean; chosen: number; onChoose: (index: number) => void };
 
 /** One line for this year, and a thin gray one for the year before. */
-export function SalesChart({ title, months, measure, format, isShare }: ChartProps) {
+export function SalesChart({ title, months, measure, format, isShare, chosen, onChoose }: ChartProps) {
   const last = months.length - 1;
-  const [chosen, setChosen] = useState(last);
   const [hovered, setHovered] = useState<number | null>(null);
   const shown = hovered ?? chosen;
 
@@ -29,7 +28,7 @@ export function SalesChart({ title, months, measure, format, isShare }: ChartPro
     if (!step) return;
     event.preventDefault();
     const next = Math.min(last, Math.max(0, chosen + step));
-    setChosen(next);
+    onChoose(next);
     (event.currentTarget.children[next] as HTMLButtonElement).focus();
   };
 
@@ -56,7 +55,7 @@ export function SalesChart({ title, months, measure, format, isShare }: ChartPro
               aria-label={`${monthName(`${month}-01`)}: ${format(measure.months[i])}, a year before ${format(measure.monthsBefore[i])}`}
               data-shown={i === shown || undefined}
               style={{ left: `${(i / last) * 100}%` }}
-              onClick={() => setChosen(i)}
+              onClick={() => onChoose(i)}
               onMouseEnter={() => setHovered(i)}
             >
               {monthName(`${month}-01`)}

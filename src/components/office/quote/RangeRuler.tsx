@@ -11,7 +11,7 @@ export function RangeRuler({ range: { low, high }, value }: { range: Range; valu
   const isInside = value >= low && value <= high;
   return (
     <div className={styles.ruler} style={{ "--value": at(value), "--low": at(low), "--high": at(high) } as CSSProperties} role="img" aria-label={`The customer saw ${money(low)} to ${money(high)}; the final price is ${isInside ? "inside" : "outside"} it`}>
-      <p>{isInside ? "Inside" : "Outside"} the range the customer saw</p>
+      <p>{isInside ? "Inside" : "Outside"} the promised range</p>
       <div className={styles.line}><i /><b /></div>
       <div className={styles.ends}><span>{money(low)}</span><span>{money(high)}</span></div>
     </div>

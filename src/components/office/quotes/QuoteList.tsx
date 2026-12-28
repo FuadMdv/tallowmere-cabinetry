@@ -20,7 +20,7 @@ export function QuoteList({ groups, pointedAt, onPoint }: ListProps) {
       <h2>{title} <span>{count}</span></h2>
       <div className={styles.cards}>
         {rows.map((row) => (
-          <Link key={row.id} href={`/admin/quotes/${row.id}`} className={styles.quote} data-lit={row.id === pointedAt || undefined} onMouseEnter={() => onPoint(row.id)} onMouseLeave={() => onPoint(null)}>
+          <Link key={row.id} href={`/admin/quotes/${row.id}`} className={`sheet ${styles.quote}`} data-lit={row.id === pointedAt || undefined} onMouseEnter={() => onPoint(row.id)} onMouseLeave={() => onPoint(null)}>
             <span className={styles.front}><Elevation bare height={104} plan={planKitchen(row.kitchen)} look={row.kitchen} /></span>
             <span className={styles.name}><b>{row.name}</b><b>{row.final ? money(row.final) : `${money(row.low)} – ${money(row.high)}`}</b></span>
             <span className={styles.kitchen}>{row.kitchenName}</span>

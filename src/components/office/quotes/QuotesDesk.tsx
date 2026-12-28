@@ -2,12 +2,13 @@
 
 import { Search } from "lucide-react";
 import { useState } from "react";
-import { PageHead } from "@/components/ui";
 import { OPEN_STATUSES, type Status } from "@/lib/quotes";
+import { money } from "@/lib/price";
 import type { QuoteWeek } from "@/lib/quote-weeks";
 import type { QuoteRow } from "@/lib/views";
+import { Editor } from "../Editor";
 import { weekName, YearChart } from "../YearChart";
-import { OpenMoney } from "./OpenMoney";
+import { OpenMoney, sum } from "./OpenMoney";
 import { QuoteList, type QuoteGroup } from "./QuoteList";
 import styles from "./QuotesDesk.module.css";
 
@@ -50,29 +51,53 @@ export function QuotesDesk({ rows, year }: DeskProps) {
         ...(showsWaiting ? [group(WAITING, waiting)] : []),
       ];
 
+  const openRows = rows.filter(isOpen);
+  const toDo = openRows.filter(needsUs);
+  // The totals follow the chart: the chosen week, or the whole year.
+  const counted = week ? year.filter(({ monday }) => monday === week) : year;
+  const total = (key: "quoted" | "ordered" | "count") => counted.reduce((all, each) => all + each[key], 0);
+
   return (
-    <>
-      <PageHead title="Quotes">
-        <label className="search"><Search /><input placeholder="Search name or finish" aria-label="Search quotes" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
+    <Editor
+      title={showsClosed ? "Quotes of a year" : toDo.length === 1 ? "One quote needs you" : `${toDo.length} quotes need you`}
+      actions={
         <div className="segmented">
           <button aria-pressed={!showsClosed} onClick={() => setShowsClosed(false)}>Open</button>
           <button aria-pressed={showsClosed} onClick={() => setShowsClosed(true)}>Closed</button>
         </div>
-      </PageHead>
-
-      {showsClosed
-        ? <YearChart weeks={year} chosen={week} onChoose={setWeek} />
-        : <OpenMoney rows={rows.filter(isOpen)} stage={stage} onStage={setStage} pointedAt={pointedAt} onPoint={setPointedAt} />}
-
+      }
+      panelLabel="Money in the quotes"
+      panel={
+        <>
+          <section>
+            <label className="search"><Search /><input placeholder="Search name or finish" aria-label="Search quotes" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
+          </section>
+          {showsClosed ? (
+            <section>
+              <h2>{week ? weekName(week) : "In a year"}</h2>
+              <dl className={styles.sums}>
+                <div><dt>Quotes</dt><dd>{total("count")}</dd></div>
+                <div><dt>Quoted</dt><dd>{money(total("quoted"))}</dd></div>
+                <div><dt>Became orders</dt><dd>{money(total("ordered"))}</dd></div>
+              </dl>
+              {week && <button className="btn" onClick={() => setWeek(null)}>Show the whole year</button>}
+            </section>
+          ) : <OpenMoney rows={openRows} stage={stage} onStage={setStage} pointedAt={pointedAt} onPoint={setPointedAt} />}
+        </>
+      }
+      footer={showsClosed
+        ? <><p>Became orders</p><strong>{money(total("ordered"))}</strong><small>of {money(total("quoted"))} quoted</small></>
+        : <><p>In open quotes</p><strong>{money(sum(openRows))}</strong><small><b className={styles.act}>{money(sum(toDo))}</b> needs you</small></>}
+    >
+      {showsClosed && <div className={`sheet ${styles.year}`}><YearChart weeks={year} chosen={week} onChoose={setWeek} /></div>}
       <QuoteList
         groups={groups.filter(({ rows: list }) => list.length)}
         pointedAt={pointedAt}
         onPoint={setPointedAt}
       />
       {!groups.some(({ rows: list }) => list.length) && <p className={styles.empty}>{week && !words ? "No quote was made in this week. Choose another one in the chart." : "No quote matches. Try another name, or clear the search."}</p>}
-      {!showsClosed && !showsWaiting && <button className="btn" onClick={() => setWantsWaiting(true)}>Show {waiting.length} that wait for the customer or the visit</button>}
-      {showsClosed && week && <button className="btn" onClick={() => setWeek(null)}>Show the whole year</button>}
-      {showsClosed && !week && listed.length < closed.length && <button className="btn" onClick={() => setShowsAll(true)}>Show all {closed.length} closed quotes</button>}
-    </>
+      {!showsClosed && !showsWaiting && <button className={`btn ${styles.more}`} onClick={() => setWantsWaiting(true)}>Show {waiting.length} that wait for the customer or the visit</button>}
+      {showsClosed && !week && listed.length < closed.length && <button className={`btn ${styles.more}`} onClick={() => setShowsAll(true)}>Show all {closed.length} closed quotes</button>}
+    </Editor>
   );
 }

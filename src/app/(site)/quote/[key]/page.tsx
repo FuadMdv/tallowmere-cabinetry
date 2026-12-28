@@ -24,7 +24,7 @@ export default async function CustomerQuotePage({ params, searchParams }: Props)
   if (quote.status === "new" && !isWaiting) {
     return (
       <div className="quote-page">
-        <div>
+        <div className="dots">
           <h1 className="medium">Your quote is saved</h1>
           <div className="quote-range">
             <strong>{moneyRange(quote.range)}</strong>
@@ -39,12 +39,12 @@ export default async function CustomerQuotePage({ params, searchParams }: Props)
   }
 
   return (
-    <div className="booked">
+    <div className="dots"><div className="booked">
       <h1 className="big">{isWaiting ? "Thank you" : headline(quote)}</h1>
       {isWaiting ? <WaitForPayment /> : <p className="lead">{quote.id}. {subline(quote)}</p>}
       {drawing}
       {(isWaiting || quote.status === "deposit") && (
-        <div className="booked-row">
+        <div className="booked-row sheet">
           <section>
             <h2>Before the visit</h2>
             <p>Clear the counters and the floor along the walls. Have the sizes of your new appliances ready.</p>
@@ -55,7 +55,7 @@ export default async function CustomerQuotePage({ params, searchParams }: Props)
           </section>
         </div>
       )}
-    </div>
+    </div></div>
   );
 }
 

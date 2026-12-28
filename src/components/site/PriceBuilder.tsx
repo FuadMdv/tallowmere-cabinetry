@@ -22,7 +22,8 @@ export function PriceBuilder({ prices }: { prices: Prices }) {
   const kitchen = fitToRoom({ ...DEFAULT_KITCHEN, door, finish, sizes: { ...DEFAULT_KITCHEN.sizes, width } });
 
   return (
-    <section className="builder">
+    <section className="dots">
+      <div className="builder">
       <div className="builder-head">
         <h1 className="big">Your kitchen has a price. See it now.</h1>
         <div>
@@ -36,7 +37,7 @@ export function PriceBuilder({ prices }: { prices: Prices }) {
         <Elevation plan={planKitchen(kitchen)} look={kitchen} height={isNarrow ? 170 : 400} only={isNarrow ? "back" : undefined} />
       </div>
 
-      <div className="builder-choices">
+      <div className="builder-choices sheet">
         <label className="wall-slider">
           <span>Back wall <b>{feet(width)}</b></span>
           <input type="range" min={SHORTEST} max={LONGEST} step={3} value={width} onChange={(e) => setWidth(Number(e.target.value))} />
@@ -45,6 +46,7 @@ export function PriceBuilder({ prices }: { prices: Prices }) {
           {(Object.keys(DOORS) as Door[]).map((key) => <button key={key} aria-pressed={key === door} onClick={() => setDoor(key)}>{DOORS[key].name}</button>)}
         </div>
         <FinishRow chosen={finish} onChoose={setFinish} />
+      </div>
       </div>
     </section>
   );

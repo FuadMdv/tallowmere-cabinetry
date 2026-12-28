@@ -1,11 +1,11 @@
-.scroller { position: relative; border: 1px solid var(--line-strong); border-radius: 16px; overflow-x: auto; }
-.strip { display: grid; grid-template-columns: 104px repeat(5, minmax(150px, 1fr)); }
-.strip h2 { padding: 10px 14px; border-left: 1px solid var(--line); background: var(--frame); font-size: 16px; font-weight: 400; color: var(--ink-2); }
+.scroller { position: relative; border-radius: 11px; overflow-x: auto; --paper: #fff; }
+.strip { display: grid; grid-template-columns: 98px repeat(5, minmax(112px, 158px)); }
+.strip h2 { padding: 7px 14px; border-left: 1px solid var(--line); background: var(--frame); font-size: 16px; font-weight: 400; color: var(--ink-2); }
 .strip h2[data-today] { font-weight: 500; color: var(--ink); }
 .strip > span:first-child { background: var(--frame); }
-.time { display: flex; align-items: center; padding-left: 16px; border-top: 1px solid var(--line); color: var(--ink-3); white-space: nowrap; }
+.time { display: flex; align-items: center; padding-left: 12px; border-top: 1px solid var(--line); color: var(--ink-3); white-space: nowrap; }
 
-.strip > div { height: 58px; padding: 3px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.strip > div { height: 52px; padding: 3px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .strip > div[data-today] { background: var(--soft); }
 .strip button { width: 100%; height: 100%; padding: 0 11px; border: 0; border-radius: 9px; background: none; text-align: left; line-height: 1.35; white-space: nowrap; overflow: hidden; }
 .strip button:hover { background: var(--frame); }

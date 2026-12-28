@@ -22,9 +22,9 @@ export function StylePicker({ prices, start }: { prices: Prices; start: Door }) 
   const [finish, setFinish] = useState<Finish>(DEFAULT_KITCHEN.finish);
   const { low } = priceKitchen({ ...REFERENCE_KITCHEN, door, finish }, prices);
   return (
-    <section className="section style-picker">
-      <DoorPicture door={door} finish={finish} />
-      <div>
+    <section className="style-picker">
+      <div className="dots"><DoorPicture door={door} finish={finish} /></div>
+      <div className="style-panel">
         <h1>Door styles</h1>
         <div className="style-names" role="group" aria-label="Door style">
           {(Object.keys(DOORS) as Door[]).map((key) => <button key={key} className="big" aria-pressed={key === door} onClick={() => setDoor(key)}>{DOORS[key].name}</button>)}

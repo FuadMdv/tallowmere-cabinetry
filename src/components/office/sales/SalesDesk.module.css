@@ -1,0 +1,21 @@
+.chart { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+
+.measures { display: flex; gap: 4px; }
+.measures button { display: grid; gap: 1px; min-width: 200px; padding: 12px 16px; border: 0; border-radius: 11px; background: none; text-align: left; }
+.measures button:hover { background: #f6f7f8; }
+.measures [aria-pressed="true"] { background: #eef0f2; }
+.measures span { display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
+.measures [aria-pressed="true"] svg, .month [data-shown] svg { color: var(--accent); }
+.measures strong { font-size: 26px; line-height: 1.25; font-weight: 500; letter-spacing: -0.035em; }
+
+.month div { display: flex; justify-content: space-between; padding: 7px 0; color: var(--ink-2); }
+.month dt { display: flex; align-items: center; gap: 9px; }
+.month dd { color: var(--ink); }
+.month [data-shown] { font-weight: 550; }
+
+@media (max-width: 860px) {
+  .measures { flex-direction: column; }
+  .measures button { grid-template-columns: 1fr auto; align-items: baseline; }
+  .measures small { grid-column: 1 / -1; }
+  .measures strong { font-size: 22px; }
+}

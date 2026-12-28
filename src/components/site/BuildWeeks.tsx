@@ -47,6 +47,7 @@ export function BuildWeeks() {
         <div className="weeks-painted" aria-hidden="true">{drawing}</div>
       </div>
 
+      <div className="weeks-strip sheet">
       <div className="weeks-days">
         <ul aria-hidden="true">
           {YOUR_DAYS.map((one) => <li key={one.day} style={{ "--place": placeOf(one.day) } as CSSProperties} data-now={one.day === day || undefined} />)}
@@ -61,6 +62,7 @@ export function BuildWeeks() {
         </div>
         <p>{step.we}</p>
         <p data-yours={yours ? true : undefined}>{yours ? <><b>We need you today.</b> {yours.text}</> : "Nothing for you to do today."}</p>
+      </div>
       </div>
     </>
   );
