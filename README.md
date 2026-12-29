@@ -1,5 +1,7 @@
 # Tallowmere Cabinetry
 
+[![Checks](https://github.com/FuadMdv/tallowmere-cabinetry/actions/workflows/checks.yml/badge.svg)](https://github.com/FuadMdv/tallowmere-cabinetry/actions/workflows/checks.yml)
+
 The office of a made-to-measure kitchen shop. A kitchen is drawn to scale while the customer is on the phone, and the drawing becomes a price, a visit and a job. The shop, its people and its prices are made up.
 
 The problem: people ask "how much?", and the shop spends an evening on every rough quote. Here the price range follows every choice, and a refundable $250 deposit books the measure visit.
