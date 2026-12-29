@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarDays, ChartLine, FileText, Globe, House, Ruler, Tags } from "lucide-react";
+import { CalendarDays, ChartLine, FileText, House, Ruler, Tags } from "lucide-react";
 import { OfficeShell, type NavGroup } from "@/components/office/OfficeShell";
 import { PersonSwitch } from "@/components/office/PersonSwitch";
 import { TODAY } from "@/lib/clock";
@@ -22,14 +22,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       ...(seesPrices ? [
         { href: "/admin", label: "Home", icon: <House /> },
         { href: "/admin/quotes", label: "Quotes", icon: <FileText />, count: toDo },
+        { href: "/admin/design", label: "New kitchen", shortLabel: "Design", icon: <Ruler /> },
       ] : []),
       { href: "/admin/visits", label: "Measure visits", shortLabel: "Visits", icon: <CalendarDays />, count: visitsToday },
     ] },
-    { title: "Shop", links: [
-      ...(seesPrices ? [{ href: "/admin/price-book", label: "Price book", shortLabel: "Prices", icon: <Tags /> }, { href: "/admin/sales", label: "Sales", icon: <ChartLine /> }] : []),
-      { href: "/configurator", label: "Configurator", shortLabel: "Design", icon: <Ruler /> },
-      { href: "/site", label: "Public site", shortLabel: "Site", icon: <Globe /> },
-    ] },
+    ...(seesPrices ? [{ title: "Shop", links: [
+      { href: "/admin/price-book", label: "Price book", shortLabel: "Prices", icon: <Tags /> },
+      { href: "/admin/sales", label: "Sales", icon: <ChartLine /> },
+    ] }] : []),
   ];
   return <OfficeShell groups={groups} person={<PersonSwitch person={person} />}>{children}</OfficeShell>;
 }

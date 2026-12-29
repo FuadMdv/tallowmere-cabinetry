@@ -1,7 +1,7 @@
 import Stripe from "stripe";
 import { beforeEach, describe, expect, it } from "vitest";
 import { TODAY } from "@/lib/clock";
-import { DEFAULT_KITCHEN, kitchenFromQuery, kitchenToQuery } from "@/lib/kitchen";
+import { DEFAULT_KITCHEN } from "@/lib/kitchen";
 import { readWebhook } from "@/lib/payments";
 import { PEOPLE } from "@/lib/people";
 import { priceKitchen } from "@/lib/price";
@@ -42,12 +42,6 @@ describe("a new quote", () => {
   it("is refused when the kitchen cannot be built", async () => {
     const tooLong = { ...DEFAULT_KITCHEN, island: 120 };
     await expect(createQuote(store, { ...input, kitchen: tooLong })).rejects.toMatchObject({ status: 422 });
-  });
-
-  it("travels in the address without loss", () => {
-    const kitchen = { ...DEFAULT_KITCHEN, extras: ["crown" as const, "pantry" as const], swaps: ["back.base.1", "left.wall.0"] };
-    expect(kitchenFromQuery(Object.fromEntries(new URLSearchParams(kitchenToQuery(kitchen))))).toEqual(kitchen);
-    expect(kitchenFromQuery({ layout: "castle" })).toBeNull();
   });
 });
 

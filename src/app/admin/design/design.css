@@ -1,0 +1,59 @@
+/* The new kitchen: both drawings on the canvas, one step of choices in the panel. */
+
+.wall-names { display: flex; margin-bottom: 14px; }
+.wall-names button { flex: 1; }
+.drawing-row { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; margin-top: 14px; padding-top: 10px; }
+.drawing-notes { display: flex; flex-direction: column; gap: 20px; align-self: start; padding: 18px 18px 16px; }
+.drawing-notes h2 { font-size: 16px; }
+.drawing-notes p { color: var(--ink-3); font-size: 14px; }
+.drawing-notes p b { color: var(--ink); }
+.cabinet-card { display: grid; gap: 6px; min-height: 142px; align-content: start; }
+.segmented.wide { display: flex; margin: 6px 0 2px; }
+.segmented.wide button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: 1; padding: 0 6px; white-space: nowrap; }
+.movers { padding-top: 16px; border-top: 1px solid var(--line); }
+.movers dl { margin-top: 8px; }
+.movers dl div { display: flex; justify-content: space-between; padding: 3px 0; }
+.movers dt { color: var(--ink-2); }
+.plan-notes { margin-top: 8px; color: var(--ink-2); }
+
+.step-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.step-tabs button { height: 36px; padding: 0; border: 0; border-radius: 9px; background: none; color: var(--ink-3); }
+.step-tabs button:hover { color: var(--ink); }
+.step-tabs [aria-selected="true"] { background: var(--frame); color: var(--ink); font-weight: 500; }
+/* The tallest step sets the height, so the price below never moves. */
+.step-body { min-height: 460px; padding-top: 18px; }
+.step-body .size-field { grid-template-columns: 40px 1fr 1fr 40px; }
+.step-body .size-field small { grid-column: 1 / -1; }
+
+.options { display: grid; }
+.option, .extras label { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 12px; width: 100%; padding: 13px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; line-height: 1.35; cursor: pointer; }
+.option:hover b, .extras label:hover b { color: var(--accent-strong); }
+.option b, .option small, .extras b, .extras small { display: block; }
+.option em, .extras em { font-style: normal; color: var(--ink-2); white-space: nowrap; }
+.option[aria-pressed="true"] em { color: var(--accent-strong); font-weight: 500; }
+.sample { width: 48px; height: 46px; }
+
+.swatches { display: grid; align-items: start; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.swatches button { padding: 0; border: 0; background: none; text-align: left; line-height: 1.35; }
+.swatches svg { display: block; width: 100%; height: 62px; margin-bottom: 6px; border-radius: 6px; outline: 1px solid var(--line-strong); outline-offset: 0; }
+.swatches button:hover svg { outline-color: var(--ink-3); }
+.swatches [aria-pressed="true"] svg { outline: 2px solid var(--accent); outline-offset: 2px; }
+.swatches b, .swatches small { display: inline-block; }
+.swatches b { margin-right: 6px; }
+
+.extras label { grid-template-columns: 20px 1fr auto; padding: 16px 0; }
+.island-row { display: grid; grid-template-columns: 18px auto 1fr 58px; align-items: center; gap: 12px; padding-top: 20px; }
+.island-row b { text-align: right; }
+
+.price-foot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.price-foot p { min-height: 46px; }
+.price-foot p.bad { color: var(--bad); }
+.price-foot .btn { width: 100%; height: 44px; margin-top: 6px; }
+
+@media (max-width: 1240px) {
+  .drawing-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .step-body { min-height: 0; }
+}

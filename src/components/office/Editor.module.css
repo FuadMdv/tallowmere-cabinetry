@@ -18,7 +18,7 @@
 .panel > footer p { color: var(--ink-2); }
 .panel > footer strong { display: block; font-size: 46px; line-height: 1.15; font-weight: 500; letter-spacing: -0.045em; white-space: nowrap; }
 /* A range is twice as long as one price. */
-.panel > footer strong[data-range] { font-size: 34px; }
+.panel > footer strong[data-range] { font-size: 32px; }
 
 @media (max-width: 1000px) {
   .editor { display: block; height: auto; min-height: 0; }

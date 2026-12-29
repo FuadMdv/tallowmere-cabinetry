@@ -15,7 +15,7 @@ import { blocks, HOLD_MS, isBookable, sameSlot, type Slot } from "./visits";
 
 export const newQuoteSchema = z.object({
   kitchen: kitchenSchema,
-  /** The range the customer saw. The server compares it with its own. */
+  /** The range on the screen. The server compares it with its own. */
   shown: z.object({ low: z.number(), high: z.number() }),
   contact: z.object({
     name: z.string().trim().min(2, "Write your name").max(80),
@@ -28,7 +28,7 @@ export type NewQuote = z.infer<typeof newQuoteSchema>;
 
 export class PriceChanged extends RuleError {
   constructor(readonly range: { low: number; high: number }) {
-    super("Our prices changed while you were designing. Look at the new range and send it again.");
+    super("The prices changed while you were designing. Look at the new range and save it again.");
   }
 }
 
@@ -59,7 +59,7 @@ export async function createQuote(store: Store, input: NewQuote): Promise<Quote>
     final: null,
     closedOn: null,
     extraPayment: null,
-    log: [{ on: TODAY, text: "Quote made on the website" }],
+    log: [{ on: TODAY, text: "Quote made" }],
   });
 }
 

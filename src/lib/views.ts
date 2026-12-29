@@ -66,6 +66,8 @@ export type QuoteDetail = {
   log: Quote["log"];
   step: NextStep;
   actions: ActionName[];
+  /** Where the customer books the visit and pays the deposit. Only while both are open. */
+  customerPage: string | null;
   cost: number | null;
 };
 
@@ -78,6 +80,7 @@ export function quoteDetail(quote: Quote, person: Person): QuoteDetail {
     deposit: { status: deposit.status, paidOn: deposit.paidOn },
     step: nextStep(quote, TODAY),
     actions: allowedActions(quote, TODAY).filter((action) => can(person, action)),
+    customerPage: quote.status === "new" && can(person, "see-prices") ? `/quote/${quote.key}` : null,
     cost: can(person, "see-costs") ? costOf((final?.price ?? estimate).lines, COST_SHARES) : null,
   };
 }
@@ -134,7 +137,7 @@ export function finalQuoteEmail(quote: Pick<QuoteDetail, "id" | "contact" | "est
     body: [
       `Hi ${first},`,
       "",
-      `We measured your kitchen and the final price is ${usd(price.total)}. It is ${compared} the range you saw on our site (${usd(low)} to ${usd(high)}).`,
+      `We measured your kitchen and the final price is ${usd(price.total)}. It is ${compared} the range you got from us (${usd(low)} to ${usd(high)}).`,
       "",
       ...price.lines.map((line) => `${line.label}: ${line.amount < 0 ? "−" : ""}${usd(Math.abs(line.amount))}`),
       `Total: ${usd(price.total)}`,

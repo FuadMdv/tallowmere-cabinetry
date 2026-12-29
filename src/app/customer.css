@@ -1,0 +1,36 @@
+/* The two pages a customer sees: their quote with the visit times, and the test payment. */
+
+.big { font-size: clamp(38px, 5vw, 72px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance; }
+.text-link { justify-self: start; padding: 0; border: 0; background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.text-link:hover { color: var(--accent-strong); }
+.medium { font-size: clamp(27px, 2.6vw, 38px); line-height: 1.12; font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
+.lead { font-size: 18px; color: var(--ink-2); text-wrap: pretty; }
+
+.quote-page { display: grid; grid-template-columns: minmax(0, 1fr) 460px; }
+.quote-page > :last-child { padding: 36px 32px 56px; border-left: 1px solid var(--line); }
+/* The kitchen stays in sight while the form scrolls. */
+.quote-page > div:first-child { position: sticky; top: 0; align-self: start; min-height: 100dvh; padding: 36px 32px; }
+.quote-page h1 { margin-bottom: 6px; }
+.quote-range { margin: 28px 0 24px; }
+.quote-range strong { display: block; font: 500 40px/1.2 var(--sans); letter-spacing: -0.04em; }
+.quote-facts { margin: 24px 0 6px; color: var(--ink-2); }
+
+.test-checkout { display: grid; gap: 14px; max-width: 480px; margin: 72px auto; padding: 0 16px; }
+.test-checkout dl div { display: flex; justify-content: space-between; padding: 11px 0; border-top: 1px solid var(--line); }
+.test-checkout dt { color: var(--ink-3); }
+
+.booked { min-height: 100dvh; max-width: 1440px; margin-inline: auto; padding: 56px 32px 72px; }
+.booked > .lead { margin: 14px 0 36px; }
+.booked-row { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 40px; padding: 26px 30px; }
+.booked-row h2 { margin-bottom: 8px; font-size: 20px; }
+.booked-row p { max-width: 34em; }
+.booked-row p { color: var(--ink-2); }
+
+@media (max-width: 860px) {
+  .quote-page, .booked-row { grid-template-columns: minmax(0, 1fr); }
+  .quote-page > :last-child { padding: 28px 16px 40px; border: 0; border-top: 1px solid var(--line); }
+  .quote-page > div:first-child { position: static; min-height: 0; padding: 24px 16px; }
+  .quote-range strong { font-size: 27px; }
+  .booked { padding-inline: 16px; }
+  .booked-row { gap: 28px; }
+}

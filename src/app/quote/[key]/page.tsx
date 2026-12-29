@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Elevation } from "@/components/kitchen/Elevation";
-import { BookLater } from "@/components/site/BookLater";
-import { KitchenFacts } from "@/components/site/KitchenFacts";
-import { WaitForPayment } from "@/components/site/WaitForPayment";
+import { BookLater } from "@/components/customer/BookLater";
+import { KitchenFacts } from "@/components/customer/KitchenFacts";
+import { WaitForPayment } from "@/components/customer/WaitForPayment";
 import { clockTime, shortDate } from "@/lib/clock";
 import { planKitchen } from "@/lib/layout";
 import { moneyRange } from "@/lib/price";
@@ -70,6 +70,6 @@ function subline({ status, visit }: CustomerQuote): string {
   if (status === "deposit") {
     return visit ? `Dana comes at ${clockTime(visit.time)} and measures every wall. It takes about one hour.` : "Someone booked this time just before you paid. We write to you today with new times.";
   }
-  if (status === "lost") return "You can start a new design at any time.";
+  if (status === "lost") return "Write to us at any time to start a new one.";
   return status === "won" ? "We write to you before the install." : "Your final price comes by email.";
 }

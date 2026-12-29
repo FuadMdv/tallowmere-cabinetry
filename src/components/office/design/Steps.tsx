@@ -171,7 +171,7 @@ function ExtrasStep({ kitchen, price, prices, change }: StepProps) {
               <b>{EXTRAS[extra].name}</b>
               <small>{EXTRAS[extra].note}</small>
             </span>
-            <em>{effect === 0 ? "No room" : isOn ? money(-effect) : `+${money(effect)}`}</em>
+            <em>{effect === 0 ? "No room" : isOn ? money(-effect) : `${effect > 0 ? "+" : ""}${money(effect)}`}</em>
           </label>
         );
       })}

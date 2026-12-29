@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { TestCheckout } from "@/components/site/TestCheckout";
+import { TestCheckout } from "@/components/customer/TestCheckout";
 import { clockTime, shortDate } from "@/lib/clock";
 import { hasStripe } from "@/lib/payments";
 import { getStore } from "@/lib/store";

@@ -1,7 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { SizeField } from "@/components/configurator/SizeField";
+import { SizeField } from "./design/SizeField";
 import type { Kitchen } from "@/lib/kitchen";
 import { feet, planKitchen, SIZE_LIMITS, SIZE_NAMES, withIsland, type SizeKey } from "@/lib/layout";
 import { useAction } from "./useAction";

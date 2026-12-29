@@ -26,10 +26,15 @@ const contact = { name: "June Abbott", email: "june@mail.example", area: "Mill S
 const order = { kitchen: DEFAULT_KITCHEN, shown: { low, high }, contact };
 
 describe("POST /api/quotes", () => {
-  it("answers with the key only", async () => {
+  it("answers with the number and the key, without prices", async () => {
     const response = await addQuote(request(order));
     expect(response.status).toBe(200);
-    expect(Object.keys(await response.json())).toEqual(["key"]);
+    expect(Object.keys(await response.json())).toEqual(["id", "key"]);
+  });
+
+  it("is closed to the measurer", async () => {
+    person = "dana";
+    expect((await addQuote(request(order))).status).toBe(403);
   });
 
   it("explains bad input, and never crashes on it", async () => {

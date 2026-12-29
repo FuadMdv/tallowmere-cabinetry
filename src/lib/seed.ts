@@ -86,7 +86,7 @@ function toQuote(seed: SeedQuote, id: string): Quote {
     closedOn: seed.closed ?? null,
     extraPayment: null,
     log: [
-      { on: seed.created, text: "Quote made on the website" },
+      { on: seed.created, text: "Quote made" },
       ...(paidOn ? [{ on: paidOn, text: "Deposit paid, visit booked" }] : []),
       ...(seed.measured ? [{ on: seed.measured.on, text: "Room measured" }] : []),
       ...(seed.sent ? [{ on: seed.sent, text: "Final quote sent" }] : []),

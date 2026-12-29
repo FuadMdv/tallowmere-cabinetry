@@ -1,0 +1,42 @@
+/* Forms of the office and of the customer's page, and the week of visit times both choose from. */
+
+.form { display: grid; gap: 16px; align-content: start; }
+.form h2 { font-size: 20px; letter-spacing: -0.015em; }
+.field { display: grid; gap: 6px; font-weight: 500; }
+.field input, .field textarea, .field select { width: 100%; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--paper); font-weight: 400; }
+.field input { height: 46px; }
+.field input:focus, .field textarea:focus { outline: 0; border-color: var(--ink); }
+.field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field small { font-weight: 400; }
+.form-error { color: var(--bad); }
+.form .btn { width: 100%; }
+
+.times-head { display: flex; align-items: center; justify-content: space-between; }
+.times-head div { display: flex; gap: 6px; }
+.times-head button { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--paper); }
+.times-head button:disabled { color: var(--mark-pale); }
+.times { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; min-height: 188px; margin-top: 10px; text-align: center; font-size: 14px; }
+.times > div { display: grid; gap: 6px; align-content: start; }
+.times button { height: 40px; padding: 0; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--paper); white-space: nowrap; }
+.times button:hover:not(:disabled) { border-color: var(--ink); }
+.times button:disabled { border-color: transparent; background: var(--frame); color: #9aa0a9; text-decoration: line-through; cursor: not-allowed; }
+.times [aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+/* Feet and inches, as on a tape measure. */
+.size-list { display: grid; gap: 14px; }
+.size-list > p { color: var(--ink-3); }
+.size-field { display: grid; grid-template-columns: 40px 1fr 1fr 40px auto; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; }
+.size-field legend { padding: 0 0 6px; font-weight: 500; }
+.size-field button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--paper); }
+.size-field button:disabled { color: var(--mark-pale); }
+.size-field label { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 9px; color: var(--ink-3); }
+.size-field input { width: 100%; min-width: 0; border: 0; outline: 0; background: none; text-align: right; color: var(--ink); }
+.size-field label:focus-within { border-color: var(--ink); }
+.size-field small { white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .field-pair { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}

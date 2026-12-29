@@ -1,8 +1,8 @@
 "use client";
 
-import { CalendarClock, Check, Mail, Ruler, Undo2, X } from "lucide-react";
+import { CalendarClock, Check, ExternalLink, Mail, Ruler, Undo2, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { VisitTimes } from "@/components/site/VisitTimes";
+import { VisitTimes } from "@/components/VisitTimes";
 import { Drawer } from "@/components/Drawer";
 import { KitchenPlan } from "@/components/kitchen/KitchenPlan";
 import type { ActionName } from "@/lib/quotes";
@@ -35,6 +35,7 @@ export function QuoteActions({ quote, email }: ActionsProps) {
 
   return (
     <>
+      {quote.customerPage && <a className="btn btn-primary" href={quote.customerPage} target="_blank"><ExternalLink /> Customer’s page</a>}
       {BUTTONS.filter(({ action }) => quote.actions.includes(action)).map(({ action, label, icon, isMain }) => (
         <button key={action} className={isMain ? "btn btn-primary" : "btn"} disabled={isBusy} onClick={() => (action === "win" ? act({ action }) : setOpen(action))}>
           {icon} {label}

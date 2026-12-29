@@ -90,25 +90,3 @@ export const kitchenSchema = z.object({
   extras: z.array(z.enum(keysOf(EXTRAS))).max(3).refine((list) => new Set(list).size === list.length, "Each extra once"),
   swaps: z.array(z.string().regex(/^(back|left|right|front|island)\.(base|wall)\.\d{1,2}$/)).max(40),
 });
-
-/** The kitchen travels between pages in the address, so a customer can save or send the link. */
-export function kitchenToQuery({ sizes, extras, swaps, ...choices }: Kitchen): string {
-  return new URLSearchParams({
-    ...Object.fromEntries(Object.entries({ ...choices, ...sizes }).map(([key, value]) => [key, String(value)])),
-    extras: extras.join("."),
-    swaps: swaps.join(" "),
-  }).toString();
-}
-
-export type Query = Record<string, string | string[] | undefined>;
-
-/** Null when the address holds no kitchen, or one that somebody edited into nonsense. */
-export function kitchenFromQuery({ width, depth, side, right, front, extras, swaps, ...choices }: Query): Kitchen | null {
-  const parsed = kitchenSchema.safeParse({
-    ...choices,
-    sizes: { width, depth, side, right, front },
-    extras: typeof extras === "string" && extras ? extras.split(".") : [],
-    swaps: typeof swaps === "string" && swaps ? swaps.split(" ") : [],
-  });
-  return parsed.success ? parsed.data : null;
-}

@@ -9,11 +9,11 @@ export const PEOPLE: Person[] = [
   { id: "dana", name: "Dana Reyes", role: "measurer", title: "Measurer" },
 ];
 
-type Right = ActionName | "see-prices" | "see-costs" | "edit-price-book";
+type Right = ActionName | "make-quote" | "see-prices" | "see-costs" | "edit-price-book";
 
 const RIGHTS: Record<Role, Right[]> = {
-  owner: ["see-prices", "see-costs", "edit-price-book", "measure", "mark-sent", "win", "lose", "move-visit", "refund"],
-  estimator: ["see-prices", "measure", "mark-sent", "win", "lose", "move-visit"],
+  owner: ["make-quote", "see-prices", "see-costs", "edit-price-book", "measure", "mark-sent", "win", "lose", "move-visit", "refund"],
+  estimator: ["make-quote", "see-prices", "measure", "mark-sent", "win", "lose", "move-visit"],
   measurer: ["measure"],
 };
 

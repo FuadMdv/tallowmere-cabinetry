@@ -16,11 +16,9 @@
 
 **A paid quote closes only with a refund.** "Close as lost" is not offered while the shop holds a deposit.
 
-**The public has no database rights.** The first plan let visitors insert quotes directly. Then a visitor could also insert a price. All public writes go through the server instead.
+**The public has no database rights.** The first plan let visitors insert quotes directly. Then a visitor could also insert a price. All writes go through the server instead.
 
 **Money sits in its own tables.** Row level security works on rows, not columns. Prices and costs are separate tables, so the measurer can read a quote without them.
-
-**The public site has drawings, not photos.** Stock kitchens would show work the shop never did. A drawing shows the exact door, finish and size the customer pays for.
 
 **The home compares full months only.** The month of today is not over and would look like a fall. So an order of this week shows up in the chart next month, and in the Quotes page at once.
 

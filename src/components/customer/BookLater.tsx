@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { send } from "@/lib/api-client";
 import type { Slot } from "@/lib/visits";
-import { VisitTimes } from "./VisitTimes";
+import { VisitTimes } from "../VisitTimes";
 
-/** Books a visit for a quote that was saved before, or whose payment page was closed. */
+/** The customer picks a time and pays the deposit that books it. */
 export function BookLater({ quoteKey }: { quoteKey: string }) {
   const [slot, setSlot] = useState<Slot | null>(null);
   const [error, setError] = useState<string | null>(null);

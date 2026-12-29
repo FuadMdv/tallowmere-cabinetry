@@ -26,7 +26,6 @@ export const dayMonth = format({ month: "short", day: "numeric" });
 /** "Jan" */
 export const monthName = format({ month: "short" });
 /** "Jan 12, 2027" */
-export const fullDate = format({ month: "short", day: "numeric", year: "numeric" });
 
 /** "14:00" becomes "2:00 PM" */
 export function clockTime(time: string): string {
