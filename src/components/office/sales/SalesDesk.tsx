@@ -14,7 +14,7 @@ type MeasureName = "quoted" | "ordered" | "won";
 const MEASURES: { name: MeasureName; title: string; Icon: LucideIcon; format: (n: number) => string }[] = [
   { name: "quoted", title: "Quoted", Icon: FileText, format: money },
   { name: "ordered", title: "Became orders", Icon: Hammer, format: money },
-  { name: "won", title: "Share won", Icon: Percent, format: (n) => `${n}%` },
+  { name: "won", title: "Won of answered", Icon: Percent, format: (n) => `${n}%` },
 ];
 
 /** One figure of the year on the canvas, the other two a press away, and the chosen month on the right. */
@@ -30,7 +30,7 @@ export function SalesDesk({ sales }: { sales: SalesYear }) {
 
   return (
     <Editor
-      title={`${sales.won.total}% of the money quoted became orders`}
+      title={`${sales.won.total}% of the answered quotes became orders, by money`}
       note="The last twelve full months"
       panelLabel="The chosen month"
       panel={[{ year, key: "months" as const }, { year: year - 1, key: "monthsBefore" as const }].map(({ year: shown, key }) => (

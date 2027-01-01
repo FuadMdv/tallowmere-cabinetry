@@ -16,7 +16,7 @@ Office (`/admin`, the address opens here)
 - **Quotes**: all open money laid end to end, a longer piece for a larger kitchen. Below, who needs the shop first, with every kitchen drawn on its card in its own finish. The closed ones come with a year of quotes, a column for every week.
 - **One quote**: the final price inside the range the customer saw, the kitchen from the front or as a plan, and price lines that light up their cabinets.
 - **Measure visits**: the week, and the plan of the next room. The plan redraws while somebody types the measured sizes.
-- **Sales**: quoted, became orders, share won; press one and the chart draws it month by month, next to the year before.
+- **Sales**: quoted, became orders, won of answered; press one and the chart draws it month by month, next to the year before.
 - **Price book**: a sample kitchen with the price written on each cabinet. Edit a price and watch it change.
 
 The customer gets one page (`/quote/[key]`, opened from a new quote): the drawing, the range, free visit times and the $250 deposit through Stripe Checkout.
