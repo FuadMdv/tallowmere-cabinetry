@@ -3,10 +3,13 @@ import type { ActionName } from "./quotes";
 export type Role = "owner" | "estimator" | "measurer";
 export type Person = { id: string; name: string; role: Role; title: string };
 
+export const TITLES: Record<Role, string> = { owner: "Owner", estimator: "Estimator", measurer: "Measurer" };
+
+/** The people of the example shop. */
 export const PEOPLE: Person[] = [
-  { id: "nora", name: "Edith Tallis", role: "owner", title: "Owner" },
-  { id: "owen", name: "Gus Holloway", role: "estimator", title: "Estimator" },
-  { id: "dana", name: "Dana Reyes", role: "measurer", title: "Measurer" },
+  { id: "nora", name: "Edith Tallis", role: "owner", title: TITLES.owner },
+  { id: "owen", name: "Gus Holloway", role: "estimator", title: TITLES.estimator },
+  { id: "dana", name: "Dana Reyes", role: "measurer", title: TITLES.measurer },
 ];
 
 type Right = ActionName | "make-quote" | "see-prices" | "see-costs" | "edit-price-book";

@@ -1,4 +1,4 @@
-import { TODAY } from "./clock";
+import { today } from "./clock";
 import type { Kitchen } from "./kitchen";
 import type { Person } from "./people";
 import type { Prices } from "./price";
@@ -71,7 +71,7 @@ const waitsSince = (quote: Quote) => (taskOf(quote) === "measure" ? quote.visit!
 
 /** Late things first, then things to do. The larger kitchen wins a tie. */
 const URGENCY: NextStep["tone"][] = ["bad", "accent", "quiet"];
-const toneOf = (quote: Quote) => nextStep(quote, TODAY).tone;
+const toneOf = (quote: Quote) => nextStep(quote, today()).tone;
 const byUrgency = (a: Quote, b: Quote) => URGENCY.indexOf(toneOf(a)) - URGENCY.indexOf(toneOf(b)) || valueOf(b) - valueOf(a);
 
 /** Of the measured kitchens, the one that has waited longest for its final quote. */

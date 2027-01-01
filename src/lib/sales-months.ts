@@ -1,4 +1,4 @@
-import { addDays, TODAY } from "./clock";
+import { addDays, today } from "./clock";
 import type { Quote } from "./quotes";
 import { valueOf } from "./views";
 
@@ -23,7 +23,7 @@ const yearBefore = (month: string) => `${Number(month.slice(0, 4)) - 1}${month.s
 /** The month of today is not over, so it would look like a fall. The last full month comes last. */
 function fullMonths(): string[] {
   const months: string[] = [];
-  let day = `${monthOf(TODAY)}-01`;
+  let day = `${monthOf(today())}-01`;
   while (months.length < 12) {
     day = addDays(day, -1);
     months.unshift(monthOf(day));

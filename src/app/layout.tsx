@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clockAttribute } from "@/company/clock";
 import "./admin.css";
 import "./kitchen.css";
 import "./forms.css";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" {...clockAttribute()}>
       <body>{children}</body>
     </html>
   );

@@ -15,8 +15,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function QuotePage({ params }: Props) {
   const person = await currentPerson();
   if (!can(person, "see-prices")) redirect("/admin/visits");
-  const quote = await getStore().quoteById((await params).id);
+  const store = getStore();
+  const quote = await store.quoteById((await params).id);
   if (!quote) notFound();
-  const detail = quoteDetail(quote, person);
+  const detail = quoteDetail(quote, person, await store.costShares());
   return <QuoteWorkbench quote={detail} email={detail.actions.includes("mark-sent") ? finalQuoteEmail(detail, person.name) : null} />;
 }

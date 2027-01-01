@@ -1,14 +1,15 @@
 import type { MonthTotals } from "./sales-months";
 import { SEED_BOOKS, yearOfQuotes } from "./seed";
 import { EARLIER_MONTHS } from "./seed-earlier";
-import type { PriceBook } from "./price-books";
+import type { CostShares } from "./price";
+import { COST_SHARES, type PriceBook } from "./price-books";
 import type { Quote } from "./quotes";
 import { database, postgresState, sharedStore } from "./shared-state";
+import { companyDatabase } from "@/company/database";
+import { tableState } from "@/company/table-state";
+import { companyTables } from "@/company/tables";
 
-/**
- * The only door to the data. `MemoryStore` runs without keys. For a real shop, a second class with these methods
- * works on the tables in `supabase/migrations`.
- */
+/** The only door to the data. The rules are written once: src/company runs them on a shop's own tables too. */
 export interface Store {
   quotes(): Promise<Quote[]>;
   quoteById(id: string): Promise<Quote | null>;
@@ -20,12 +21,14 @@ export interface Store {
   settleOnce(eventId: string, id: string, change: (quote: Quote, all: Quote[]) => Quote): Promise<boolean>;
   /** Sales from before this program, by month. */
   earlierMonths(): Promise<MonthTotals[]>;
+  /** What each price line costs the shop, as a share of its price. */
+  costShares(): Promise<CostShares>;
   books(): Promise<PriceBook[]>;
   addBook(book: PriceBook): Promise<void>;
 }
 
-export type ShopData = { quotes: Quote[]; books: PriceBook[]; seenEvents: Set<string> };
-export const shopData = (quotes: Quote[]): ShopData => ({ quotes, books: [...SEED_BOOKS], seenEvents: new Set() });
+export type ShopData = { quotes: Quote[]; books: PriceBook[]; earlierMonths: MonthTotals[]; costShares: CostShares; seenEvents: Set<string> };
+export const shopData = (quotes: Quote[]): ShopData => ({ quotes, books: [...SEED_BOOKS], earlierMonths: EARLIER_MONTHS, costShares: COST_SHARES, seenEvents: new Set() });
 
 export class MemoryStore implements Store {
   constructor(private data: ShopData) {}
@@ -65,7 +68,10 @@ export class MemoryStore implements Store {
   }
 
   async earlierMonths() {
-    return EARLIER_MONTHS;
+    return this.data.earlierMonths;
+  }
+  async costShares() {
+    return this.data.costShares;
   }
   async books() {
     return [...this.data.books];
@@ -79,9 +85,13 @@ export class MemoryStore implements Store {
 const shared = globalThis as typeof globalThis & { tallowmereStore?: Store };
 export const getStore = (): Store => (shared.tallowmereStore ??= openStore());
 
+export const READS = ["quotes", "quoteById", "quoteByKey", "earlierMonths", "costShares", "books"] as const;
+
 function openStore(): Store {
+  const company = companyDatabase();
+  if (company) return sharedStore<ShopData, Store>(tableState(company, companyTables), (data) => new MemoryStore(data), READS);
   const db = database();
   const seed = () => shopData(yearOfQuotes());
   if (!db) return new MemoryStore(seed());
-  return sharedStore(postgresState(db, seed), (data) => new MemoryStore(data), ["quotes", "quoteById", "quoteByKey", "earlierMonths", "books"]);
+  return sharedStore(postgresState(db, seed), (data) => new MemoryStore(data), READS);
 }

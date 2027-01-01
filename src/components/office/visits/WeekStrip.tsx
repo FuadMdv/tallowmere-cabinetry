@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
-import { clockTime, shortDate, TODAY } from "@/lib/clock";
+import { clockTime, shortDate, today } from "@/lib/clock";
 import { VISIT_TIMES } from "@/lib/visits";
 import type { VisitCard } from "@/lib/views";
 import styles from "./WeekStrip.module.css";
@@ -21,14 +21,14 @@ export function WeekStrip({ days, visits, pickedId, onPick }: StripProps) {
     <div className={styles.scroller} ref={strip}>
       <div className={styles.strip}>
         <span />
-        {days.map((date) => <h2 key={date} data-today={date === TODAY || undefined}>{date === TODAY ? "Today" : shortDate(date)}</h2>)}
+        {days.map((date) => <h2 key={date} data-today={date === today() || undefined}>{date === today() ? "Today" : shortDate(date)}</h2>)}
         {VISIT_TIMES.map((time) => (
           <Fragment key={time}>
             <span className={styles.time}>{clockTime(time)}</span>
             {days.map((date) => {
               const visit = visits.find((v) => v.date === date && v.time === time);
               return (
-                <div key={date} data-today={date === TODAY || undefined}>
+                <div key={date} data-today={date === today() || undefined}>
                   {visit && (
                     <button aria-pressed={visit.quoteId === pickedId} onClick={() => onPick(visit)}>
                       <b>{visit.name}</b>
@@ -46,4 +46,4 @@ export function WeekStrip({ days, visits, pickedId, onPick }: StripProps) {
   );
 }
 
-const isLate = (visit: VisitCard) => !visit.isMeasured && visit.date < TODAY;
+const isLate = (visit: VisitCard) => !visit.isMeasured && visit.date < today();

@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { shortDate, clockTime, TODAY } from "./clock";
+import { shortDate, clockTime, today } from "./clock";
 import { kitchenSchema } from "./kitchen";
 import { planKitchen } from "./layout";
-import { closeStripeSession, depositCents, hasStripe, openStripeSession, refundStripe } from "./payments";
+import { closeStripeSession, depositCents, hasStripe, hasTestPage, openStripeSession, refundStripe } from "./payments";
 import { can, type Person } from "./people";
 import { priceKitchen } from "./price";
 import { bookOn, nextVersion, type newBookSchema, type PriceBook } from "./price-books";
@@ -42,13 +42,13 @@ export async function takenSlots(store: Store, now = Date.now()): Promise<Slot[]
 export async function createQuote(store: Store, input: NewQuote): Promise<Quote> {
   const { problems } = planKitchen(input.kitchen);
   if (problems.length) throw new RuleError(problems.join(" "), 422);
-  const book = bookOn(await store.books(), TODAY);
+  const book = bookOn(await store.books(), today());
   const estimate = priceKitchen(input.kitchen, book.prices);
   const { low, high } = estimate;
   if (low !== input.shown.low || high !== input.shown.high) throw new PriceChanged({ low, high });
   return store.addQuote({
     key: randomUUID(),
-    createdOn: TODAY,
+    createdOn: today(),
     contact: input.contact,
     kitchen: input.kitchen,
     bookVersion: book.version,
@@ -59,7 +59,7 @@ export async function createQuote(store: Store, input: NewQuote): Promise<Quote>
     final: null,
     closedOn: null,
     extraPayment: null,
-    log: [{ on: TODAY, text: "Quote made" }],
+    log: [{ on: today(), text: "Quote made" }],
   });
 }
 
@@ -74,7 +74,7 @@ export async function startCheckout(store: Store, key: string, slot: Slot, origi
   const quote = await store.quoteByKey(key);
   if (!quote) throw new RuleError("We cannot find this quote.", 404);
   if (quote.status !== "new") throw new RuleError("This quote already has a visit or is closed.");
-  if (!isBookable(slot, TODAY)) throw new RuleError("Choose a weekday from the list.", 422);
+  if (!isBookable(slot, today())) throw new RuleError("Choose a weekday from the list.", 422);
 
   const { prices } = await priceBookOf(store, quote);
   if (priceKitchen(quote.kitchen, prices).total !== quote.estimate.total) {
@@ -82,6 +82,7 @@ export async function startCheckout(store: Store, key: string, slot: Slot, origi
   }
 
   const stripe = hasStripe();
+  if (!stripe && !hasTestPage()) throw new RuleError("Online payment is not open yet. Please write to us.", 503);
   if (stripe && quote.deposit.sessionId) await closeStripeSession(quote.deposit.sessionId);
 
   await store.updateQuote(quote.id, (current, all) => {
@@ -105,14 +106,14 @@ export async function settlePayment(store: Store, payment: Payment, now = Date.n
   const quote = await store.quoteByKey(payment.quoteKey);
   if (!quote) return "unknown";
   const isNew = await store.settleOnce(payment.eventId, quote.id, (current, all) =>
-    settleDeposit(current, payment, TODAY, (slot) => takenBy(all, current.id, now).some((taken) => sameSlot(taken, slot))),
+    settleDeposit(current, payment, today(), (slot) => takenBy(all, current.id, now).some((taken) => sameSlot(taken, slot))),
   );
   return isNew ? "settled" : "repeated";
 }
 
 /** The "Pay" button of the test page. It goes through the same code as a Stripe webhook. */
 export async function payOnTestPage(store: Store, key: string) {
-  if (hasStripe()) throw new RuleError("The test page is off while Stripe keys are set.", 404);
+  if (!hasTestPage()) throw new RuleError("The test page is off.", 404);
   const quote = await store.quoteByKey(key);
   if (!quote?.deposit.sessionId) throw new RuleError("There is nothing to pay here.", 404);
   const { sessionId } = quote.deposit;
@@ -126,10 +127,10 @@ export async function actOnQuote(store: Store, person: Person, id: string, actio
   const { prices } = await priceBookOf(store, quote);
   const step = (current: Quote, all: Quote[]) => {
     if (action.action === "move-visit") {
-      if (!isBookable(action.slot, TODAY)) throw new RuleError("Choose a weekday from the list.", 422);
+      if (!isBookable(action.slot, today())) throw new RuleError("Choose a weekday from the list.", 422);
       if (takenBy(all, id, now).some((taken) => sameSlot(taken, action.slot))) throw new RuleError("This time is taken.");
     }
-    return applyAction(current, action, TODAY, (kitchen) => priceKitchen(kitchen, prices));
+    return applyAction(current, action, today(), (kitchen) => priceKitchen(kitchen, prices));
   };
   if (action.action === "refund" && quote.deposit.paymentIntent && hasStripe()) {
     // Check the rule first, then move the money, then write it down. Stripe ignores a repeated refund.
@@ -142,7 +143,7 @@ export async function actOnQuote(store: Store, person: Person, id: string, actio
 export async function publishBook(store: Store, person: Person, input: z.infer<typeof newBookSchema>): Promise<PriceBook> {
   if (!can(person, "edit-price-book")) throw new RuleError("Only the owner changes prices.", 403);
   const books = await store.books();
-  if (input.startsOn < TODAY) throw new RuleError("New prices cannot start in the past.", 422);
+  if (input.startsOn < today()) throw new RuleError("New prices cannot start in the past.", 422);
   if (books.some((book) => book.startsOn === input.startsOn)) throw new RuleError("Another version starts on that day.");
   const book = { ...input, version: nextVersion(books, input.startsOn) };
   await store.addBook(book);

@@ -4,7 +4,7 @@ import { Check, Plus, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { send } from "@/lib/api-client";
-import { addDays, TODAY } from "@/lib/clock";
+import { addDays, today } from "@/lib/clock";
 import { DOORS, FINISHES, type Door, type Finish } from "@/lib/kitchen";
 import { money, priceKitchen, type PriceKey, type Prices } from "@/lib/price";
 import { bookOn, REFERENCE_KITCHEN, type PriceBook } from "@/lib/price-books";
@@ -22,7 +22,7 @@ const SAMPLE_FINISHES: Finish[] = ["chalk", "oak", "walnut"];
 
 export function PriceBookDesk({ books, used, canEdit }: DeskProps) {
   const router = useRouter();
-  const current = bookOn(books, TODAY);
+  const current = bookOn(books, today());
   const [version, setVersion] = useState(current.version);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [door, setDoor] = useState<Door>("shaker");
@@ -40,7 +40,7 @@ export function PriceBookDesk({ books, used, canEdit }: DeskProps) {
 
   const startDraft = () => {
     setVersion(current.version);
-    setDraft({ prices: current.prices, startsOn: addDays(TODAY, 5), note: "" });
+    setDraft({ prices: current.prices, startsOn: addDays(today(), 5), note: "" });
   };
   const throwAway = () => {
     setDraft(null);
@@ -75,7 +75,7 @@ export function PriceBookDesk({ books, used, canEdit }: DeskProps) {
       }
       strip={draft ? (
         <div className={styles.publish}>
-          <label className="field">Starts on<input type="date" min={TODAY} value={draft.startsOn} onChange={(e) => setDraft({ ...draft, startsOn: e.target.value })} /></label>
+          <label className="field">Starts on<input type="date" min={today()} value={draft.startsOn} onChange={(e) => setDraft({ ...draft, startsOn: e.target.value })} /></label>
           <label className="field">Why prices change<input value={draft.note} maxLength={120} placeholder="Walnut went up" onChange={(e) => setDraft({ ...draft, note: e.target.value })} /></label>
           <button className="btn btn-primary" disabled={draft.note.trim().length < 3 || !draft.startsOn} onClick={publish}><Check /> Publish</button>
           {error && <p className="form-error" role="alert">{error}</p>}

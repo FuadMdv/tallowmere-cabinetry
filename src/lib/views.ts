@@ -1,7 +1,7 @@
-import { daysBetween, mondayOf, TODAY } from "./clock";
+import { daysBetween, mondayOf, today } from "./clock";
 import { DOORS, FINISHES, LAYOUTS, type Kitchen } from "./kitchen";
 import { can, type Person } from "./people";
-import { costOf, type Estimate } from "./price";
+import { costOf, type CostShares, type Estimate } from "./price";
 import { COST_SHARES } from "./price-books";
 import { allowedActions, nextStep, type ActionName, type NextStep, type Quote, type Status } from "./quotes";
 import type { Visit } from "./visits";
@@ -46,8 +46,8 @@ export function quoteRow(quote: Quote): QuoteRow {
     high: quote.estimate.high,
     final: quote.final?.price.total ?? null,
     value: valueOf(quote),
-    step: nextStep(quote, TODAY),
-    days: quote.closedOn ? daysBetween(quote.createdOn, quote.closedOn) : daysBetween(quote.log.at(-1)!.on, TODAY),
+    step: nextStep(quote, today()),
+    days: quote.closedOn ? daysBetween(quote.createdOn, quote.closedOn) : daysBetween(quote.log.at(-1)!.on, today()),
   };
 }
 
@@ -71,17 +71,17 @@ export type QuoteDetail = {
   cost: number | null;
 };
 
-export function quoteDetail(quote: Quote, person: Person): QuoteDetail {
+export function quoteDetail(quote: Quote, person: Person, shares: CostShares = COST_SHARES): QuoteDetail {
   const { id, createdOn, contact, status, bookVersion, estimate, kitchen, final, visit, deposit, log } = quote;
   return {
     id, createdOn, contact, status, bookVersion, estimate, kitchen, final, log,
     // A time that is only held while the customer pays is not a visit yet.
     visit: visit?.heldUntil === null ? visit : null,
     deposit: { status: deposit.status, paidOn: deposit.paidOn },
-    step: nextStep(quote, TODAY),
-    actions: allowedActions(quote, TODAY).filter((action) => can(person, action)),
+    step: nextStep(quote, today()),
+    actions: allowedActions(quote, today()).filter((action) => can(person, action)),
     customerPage: quote.status === "new" && can(person, "see-prices") ? `/quote/${quote.key}` : null,
-    cost: can(person, "see-costs") ? costOf((final?.price ?? estimate).lines, COST_SHARES) : null,
+    cost: can(person, "see-costs") ? costOf((final?.price ?? estimate).lines, shares) : null,
   };
 }
 
@@ -108,7 +108,7 @@ export function visitCards(quotes: Quote[], person: Person): VisitCard[] {
       note: quote.contact.note,
       kitchen: quote.final?.kitchen ?? quote.kitchen,
       isMeasured: quote.final !== null,
-      canMeasure: allowedActions(quote, TODAY).includes("measure") && can(person, "measure"),
+      canMeasure: allowedActions(quote, today()).includes("measure") && can(person, "measure"),
     }));
 }
 

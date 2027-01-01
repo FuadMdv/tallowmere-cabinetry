@@ -68,7 +68,7 @@ function headline({ status, visit }: CustomerQuote): string {
 
 function subline({ status, visit }: CustomerQuote): string {
   if (status === "deposit") {
-    return visit ? `Dana comes at ${clockTime(visit.time)} and measures every wall. It takes about one hour.` : "Someone booked this time just before you paid. We write to you today with new times.";
+    return visit ? `Our measurer comes at ${clockTime(visit.time)} and measures every wall. It takes about one hour.` : "Someone booked this time just before you paid. We write to you today with new times.";
   }
   if (status === "lost") return "Write to us at any time to start a new one.";
   return status === "won" ? "We write to you before the install." : "Your final price comes by email.";

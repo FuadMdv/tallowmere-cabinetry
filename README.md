@@ -32,7 +32,7 @@ npm test           # rules, prices, payments, roles, database
 npm run build
 ```
 
-No keys are needed. Data lives in memory and starts fresh with the server. "Today" is always January 6, 2027.
+No keys are needed. Data lives in memory and starts fresh with the server. In the demo "today" is always January 6, 2027.
 
 ### With Stripe test keys
 
@@ -64,7 +64,33 @@ No keys are needed. Data lives in memory and starts fresh with the server. "Toda
 | `src/lib/visit-changes.ts` | What a visit changed, and what each change does to the price |
 | `src/lib/seed-year.ts` | The made-up year of closed quotes behind the chart |
 | `src/lib/store.ts` | The only door to the data |
-| `supabase/migrations/0001_shop.sql` | The same model in Postgres, with row level security |
+| `supabase/migrations/` | The same model in Postgres, with row level security |
+| `src/company/` | How a shop's own tables and accounts work |
+
+## For a shop: its own tables and accounts
+
+The demo needs no sign-in, and a visitor can look at it as any of the example people. With `COMPANY_DATABASE_URL` set, the
+switch between people is gone: everybody signs in with an email and a password, "today" is the real day, and everything is
+kept in the tables of `supabase/migrations`. Any Postgres works; on a plain one the setup adds the few parts of Supabase the
+tables expect.
+
+```
+export COMPANY_DATABASE_URL=postgres://...
+npm run db:setup -- --example     # tables, example people and their records, moved to this week
+npm run account -- edith@tallowmere.example "Edith Tallis"
+npm run build && npm start
+```
+
+Leave out `-- --example` for an empty shop, and add a role after the name to create the first person.
+
+- Passwords are saved as scrypt hashes, session tokens as SHA-256 hashes. A session lasts 12 hours, and a new password ends all of them.
+- After five wrong passwords the account waits 15 minutes. Whoever knows an email can cause that wait on purpose.
+- There is no screen for accounts and no "forgot password": both go through `npm run account`.
+- One change is saved at a time, and a page reads all the tables. That fits one office, not a chain of them.
+- `tests/company.test.ts` runs in memory with PGlite, and in GitHub Actions on a Postgres 17 server with an ordinary user.
+- No real company has worked on it yet.
+- The migration puts in an example price book and example cost shares. The owner replaces the prices on the price book page and the shares in `cost_shares` before the first quote.
+- A visit is booked when its deposit arrives, so Stripe must be set up: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and `SITE_URL`. Live keys are accepted only here, never in the demo, and have not been tried.
 
 ## The public demo
 
@@ -74,12 +100,10 @@ On a host with several servers the demo needs one Postgres database, or each ser
 2. Set `DATABASE_URL` on the host. Stripe test keys are optional.
 
 The whole state is one row (`src/lib/shared-state.ts`), and it starts over every day at 8:00 UTC and with every release. One change is
-saved at a time. That is enough for a demo. A real customer gets the tables from the other migration files.
+saved at a time. That is enough for a demo. A real customer gets the tables described above.
 
 ## Limits
 
 - **There is no AI in this project.** Every number comes from plain rules.
-- There is no login. A menu switches between three sample people, so the office is open to anyone with the address. The server checks the role on every request, but a real shop needs real accounts first.
-- The shop's own tables in `supabase/migrations/0001_shop.sql` are tested with PGlite, but the app does not use them yet.
 - The program does not send mail. It drafts the final quote; a person sends it.
 - The planner covers four common layouts with one range, one sink and one fridge. Windows, doors and pipes are checked at the visit.

@@ -1,7 +1,9 @@
 import Stripe from "stripe";
+import { companyDatabase } from "@/company/database";
 import { DEPOSIT_DOLLARS, RuleError, type Payment } from "./quotes";
 
-// Stripe runs in test mode only. Without keys the project uses its own test page, which says so.
+// The demo runs Stripe in test mode only. Without keys it uses its own test page, which says so.
+// A shop with its own database may take real money, and never sees the test page.
 
 export const depositCents = DEPOSIT_DOLLARS * 100;
 /** Stripe accepts 30 minutes at the least; one more keeps us clear of the limit. */
@@ -10,9 +12,11 @@ const SESSION_SECONDS = 31 * 60;
 export function hasStripe(): boolean {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return false;
-  if (!/^(sk|rk)_test_/.test(key)) throw new Error("Only Stripe test keys are allowed in this project");
+  if (!companyDatabase() && !/^(sk|rk)_test_/.test(key)) throw new Error("Only Stripe test keys are allowed in the demo");
   return true;
 }
+
+export const hasTestPage = () => !hasStripe() && !companyDatabase();
 
 const client = () => new Stripe(process.env.STRIPE_SECRET_KEY!);
 

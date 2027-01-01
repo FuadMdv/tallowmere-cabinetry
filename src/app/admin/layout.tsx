@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { CalendarDays, ChartLine, FileText, House, Ruler, Tags } from "lucide-react";
 import { OfficeShell, type NavGroup } from "@/components/office/OfficeShell";
 import { PersonSwitch } from "@/components/office/PersonSwitch";
-import { TODAY } from "@/lib/clock";
-import { currentPerson } from "@/lib/http";
+import { SignOut } from "@/components/sign-in/SignOut";
+import { today } from "@/lib/clock";
+import { currentPerson, isDemo } from "@/lib/http";
 import { can } from "@/lib/people";
 import { getStore } from "@/lib/store";
 import { quoteRow, visitCards } from "@/lib/views";
@@ -14,7 +15,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const person = await currentPerson();
   const quotes = await getStore().quotes();
   const toDo = quotes.map(quoteRow).filter((row) => row.step.tone !== "quiet").length;
-  const visitsToday = visitCards(quotes, person).filter((visit) => visit.date === TODAY && !visit.isMeasured).length;
+  const visitsToday = visitCards(quotes, person).filter((visit) => visit.date === today() && !visit.isMeasured).length;
 
   const seesPrices = can(person, "see-prices");
   const groups: NavGroup[] = [
@@ -31,5 +32,5 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       { href: "/admin/sales", label: "Sales", icon: <ChartLine /> },
     ] }] : []),
   ];
-  return <OfficeShell groups={groups} person={<PersonSwitch person={person} />}>{children}</OfficeShell>;
+  return <OfficeShell groups={groups} person={isDemo() ? <PersonSwitch person={person} /> : <SignOut name={person.name} />}>{children}</OfficeShell>;
 }

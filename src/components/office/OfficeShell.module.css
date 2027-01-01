@@ -32,3 +32,7 @@
   .tabs a[aria-current] { background: var(--frame); color: var(--ink); font-weight: 500; }
   .tabs svg { stroke-width: 1.75; }
 }
+
+/* Sign out, in a shop with accounts: the rail has room for the icon and two words. */
+.side > button { display: grid; justify-items: center; gap: 3px; padding: 8px 4px; }
+.side > button b, .phoneBar > button b { display: none; }

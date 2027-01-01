@@ -1,4 +1,4 @@
-import { addDays, mondayOf, TODAY } from "./clock";
+import { addDays, mondayOf, today } from "./clock";
 import { OPEN_STATUSES, type Quote } from "./quotes";
 import { valueOf } from "./views";
 
@@ -12,7 +12,7 @@ export type QuoteWeek = { monday: string; count: number; quoted: number; ordered
 const worth = (quotes: Quote[]) => quotes.reduce((sum, quote) => sum + valueOf(quote), 0);
 
 export function quoteYear(quotes: Quote[]): QuoteWeek[] {
-  const firstMonday = addDays(mondayOf(TODAY), -7 * (WEEKS_SHOWN - 1));
+  const firstMonday = addDays(mondayOf(today()), -7 * (WEEKS_SHOWN - 1));
   return Array.from({ length: WEEKS_SHOWN }, (_, i) => quoteWeek(quotes, addDays(firstMonday, i * 7)));
 }
 

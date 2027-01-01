@@ -1,9 +1,16 @@
+import { hasRealClock, wallTime } from "@/company/clock";
+
 // The sample data lives on one fixed day, so dates on screen never drift. Dates are plain
-// "2027-01-06" strings in the shop's own time zone; there is no time zone maths anywhere.
+// "2027-01-06" strings in the shop's own time zone.
 
 export const TODAY = "2027-01-06";
 /** What the clock on the wall shows on that day. */
-export const NOW_TIME = "10:40";
+const NOW_TIME = "10:40";
+
+/** Chicago time. */
+export const TIME_ZONE = "America/Chicago";
+export const today = () => (hasRealClock() ? wallTime(TIME_ZONE).slice(0, 10) : TODAY);
+export const nowTime = () => (hasRealClock() ? wallTime(TIME_ZONE).slice(11, 16) : NOW_TIME);
 
 const DAY = 86_400_000;
 const parse = (date: string) => new Date(`${date}T00:00:00Z`);
